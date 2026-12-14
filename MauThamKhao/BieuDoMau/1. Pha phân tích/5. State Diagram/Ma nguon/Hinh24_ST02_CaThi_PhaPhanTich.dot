@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=1.0, ranksep=0.9, dpi=200, pad=0.25, bgcolor=white, compound=true, forcelabels=true];
+node [fontname="Arial", fontsize=13];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+i0 [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=m];
+cb [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Chưa bắt đầu&nbsp;&nbsp;</TD></TR></TABLE>>];
+dr [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Đang diễn ra&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / bật nút "Bắt đầu thi"&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;exit / thu các bài chưa nộp&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+kt [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Đã kết thúc&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / cho phép xem kết quả&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+i0 -> cb [taillabel="tạo ca thi", labelangle=-70.5, labeldistance=4.19];
+cb -> dr [taillabel="đến giờ bắt đầu", labelangle=-70.1, labeldistance=5.88];
+dr -> kt [taillabel="đến giờ kết thúc", labelangle=-71.1, labeldistance=6.17];
+}

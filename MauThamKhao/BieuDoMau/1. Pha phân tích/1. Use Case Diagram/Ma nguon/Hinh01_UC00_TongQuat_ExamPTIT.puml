@@ -1,0 +1,90 @@
+@startuml
+
+' =========================
+' STYLE
+' =========================
+left to right direction
+
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam linetype polyline
+skinparam nodesep 30
+skinparam ranksep 250
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultFontColor #111111
+
+skinparam usecase {
+    BackgroundColor #7ACFF5
+    BorderColor #000000
+    BorderThickness 1
+
+    FontColor #111111
+
+    ArrowColor #000000
+}
+
+skinparam actor {
+    BackgroundColor #7ACFF5
+    BorderColor #000000
+    FontColor #111111
+}
+
+skinparam rectangle {
+    BackgroundColor #7ACFF5
+    BorderColor #707070
+    BorderThickness 1.5
+    FontColor #111111
+    FontStyle bold
+}
+
+skinparam ArrowColor #000000
+
+' =========================
+' ACTORS
+' =========================
+
+actor "Quản trị viên" as QuanTriVien
+actor "Giảng viên" as GiangVien
+actor "Sinh viên" as SinhVien
+
+
+' =========================
+' HE THONG
+' =========================
+
+rectangle "Hệ thống thi trắc nghiệm ExamPTIT" as HeThong {
+    usecase "Đăng nhập" as UC_DN
+    usecase "Làm bài thi" as UC04
+    usecase "Nhập đề thi" as UC02
+    usecase "Xem kết quả ca thi" as UC05
+    usecase "Tạo ca thi" as UC03
+    usecase "Tạo tài khoản thi" as UC01
+}
+
+
+' =========================
+' QUAN HE ACTOR - USE CASE
+' =========================
+
+QuanTriVien -- UC01
+QuanTriVien -- UC03
+QuanTriVien -- UC05
+GiangVien -- UC03
+GiangVien -- UC05
+GiangVien -- UC02
+SinhVien -- UC04
+
+
+' =========================
+' QUAN HE GIUA CAC USE CASE
+' =========================
+
+UC01 ..> UC_DN : <<include>>
+UC02 ..> UC_DN : <<include>>
+UC03 ..> UC_DN : <<include>>
+UC04 ..> UC_DN : <<include>>
+UC05 ..> UC_DN : <<include>>
+
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - LibMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity BanDoc {
+  {field} * maBanDoc : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+}
+entity TheBanDoc {
+  {field} * maThe : VARCHAR(30) <<PK>>
+  {field} ngayCap : DATE
+  {field} ngayHetHan : DATE
+  {field} trangThai : VARCHAR(100)
+  {field} maBanDoc : VARCHAR(30) <<FK>>
+}
+entity NhanVien {
+  {field} * maNhanVien : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} vaiTro : VARCHAR(100)
+}
+entity TaiLieu {
+  {field} * maTaiLieu : VARCHAR(30) <<PK>>
+  {field} tenTaiLieu : VARCHAR(100)
+  {field} tacGia : VARCHAR(100)
+  {field} nhaXuatBan : VARCHAR(100)
+  {field} namXuatBan : INT
+  {field} soLuongCon : INT
+}
+entity PhieuMuon {
+  {field} * maPhieuMuon : VARCHAR(30) <<PK>>
+  {field} ngayMuon : DATE
+  {field} hanTra : DATE
+  {field} maThe : VARCHAR(30) <<FK>>
+  {field} maNhanVien : VARCHAR(30) <<FK>>
+}
+entity ChiTietMuon {
+  {field} * maChiTietMuon : VARCHAR(30) <<PK>>
+  {field} maPhieuMuon : VARCHAR(30) <<FK>>
+  {field} maTaiLieu : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} soLuongDaTra : INT
+}
+BanDoc ||..|| TheBanDoc
+TheBanDoc ||..o{ PhieuMuon
+NhanVien ||..o{ PhieuMuon
+PhieuMuon ||..|{ ChiTietMuon
+TaiLieu ||..o{ ChiTietMuon
+BanDoc -[hidden]right- TheBanDoc
+TheBanDoc -[hidden]right- NhanVien
+TaiLieu -[hidden]right- ChiTietMuon
+ChiTietMuon -[hidden]right- PhieuMuon
+BanDoc -[hidden]down- TaiLieu
+@enduml

@@ -1,0 +1,102 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Nhận trả tài liệu
+top to bottom direction
+together {
+class BanDoc {
+  - maBanDoc
+  - hoTen
+  - soDienThoai
+  - email
+  --
+  + kiemTraHopLe()
+}
+class TheBanDoc {
+  - maThe
+  - ngayCap
+  - ngayHetHan
+  - trangThai
+  - banDoc
+  --
+  + kiemTraHieuLuc()
+}
+class NhanVien {
+  - maNhanVien
+  - hoTen
+  - vaiTro
+  --
+  + kiemTraQuyen()
+}
+}
+together {
+class TaiLieu {
+  - maTaiLieu
+  - tenTaiLieu
+  - tacGia
+  - nhaXuatBan
+  - namXuatBan
+  - soLuongCon
+  --
+  + layChiTiet()
+}
+class ChiTietMuon {
+  - maChiTietMuon
+  - phieuMuon
+  - taiLieu
+  - soLuong
+  - soLuongDaTra
+  --
+  + layDangMuon()
+}
+class PhieuMuon {
+  - maPhieuMuon
+  - ngayMuon
+  - hanTra
+  - theBanDoc
+  - nhanVien
+  - dsChiTietMuon
+  --
+  + layChiTiet()
+}
+}
+together {
+class ChiTietTra {
+  - maChiTietTra
+  - phieuTra
+  - chiTietMuon
+  - soLuongTra
+  - tienPhat
+  - lyDoPhat
+  --
+  + kiemTraSoLuongTra()
+  + tinhTienPhat()
+}
+class PhieuTra {
+  - maPhieuTra
+  - ngayTra
+  - nhanVien
+  - theBanDoc
+  - tongPhat
+  - dsChiTietTra
+  --
+  + tinhTongPhat()
+  + luu()
+}
+}
+BanDoc -[hidden]right- TheBanDoc
+TheBanDoc -[hidden]right- NhanVien
+TaiLieu -[hidden]right- ChiTietMuon
+ChiTietMuon -[hidden]right- PhieuMuon
+ChiTietTra -[hidden]right- PhieuTra
+BanDoc -[hidden]down- TaiLieu
+TaiLieu -[hidden]down- ChiTietTra
+BanDoc "1" -right- "1" TheBanDoc
+TheBanDoc "1" -down- "0..*" PhieuMuon
+NhanVien "1" -down- "0..*" PhieuMuon
+PhieuMuon "1" *-left- "1..*" ChiTietMuon
+TaiLieu "1" -right- "0..*" ChiTietMuon
+TheBanDoc "1" -down- "0..*" PhieuTra
+NhanVien "1" -down- "0..*" PhieuTra
+PhieuTra "1" *-left- "1..*" ChiTietTra
+ChiTietMuon "1" -down- "0..*" ChiTietTra
+@enduml

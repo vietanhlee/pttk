@@ -1,0 +1,51 @@
+@startuml
+!include style.iuml
+
+actor "Người dùng" as ND
+boundary "FormXemKetQua" as F
+control "KetQuaController" as C
+entity "TaiKhoan" as TK
+entity "GiangVien" as GV
+entity "CaThi" as CT
+entity "BaiThi" as BT
+
+activate ND
+ND -> F ++ : 1: chọn chức năng "Xem kết quả ca thi"
+F -> C ++ : 2: yêu cầu danh sách ca thi đã kết thúc
+C -> TK ++ : 3: kiểm tra vai trò (kiemTraVaiTro)
+TK -->> C -- : 4: return
+alt Giảng viên
+  C -> GV ++ : 5a: lấy các ca thi được phân công (kiemTraPhuTrach)
+  GV -->> C -- : 6a: return
+else Quản trị viên
+  C -> CT ++ : 5b: lấy mọi ca thi
+  CT -->> C -- : 6b: return
+end
+C -> CT ++ : 7: lọc các ca đã kết thúc (daKetThuc)
+CT -->> C -- : 8: return
+C -->> F -- : 9: return
+F -->> ND : 10: hiển thị danh sách ca thi đã kết thúc
+
+ND -> F : 11: tìm kiếm, lọc và chọn ca thi
+F -> C ++ : 12: yêu cầu xem kết quả ca thi
+C -> CT ++ : 13: lấy danh sách bài thi của ca
+CT -->> C -- : 14: return
+loop với mỗi bài thi
+  C -> BT ++ : 15: kiểm tra bài hợp lệ (laBaiHopLe)
+  BT -->> C -- : 16: return
+end
+C -> CT ++ : 17: tính điểm trung bình (tinhDiemTrungBinh)
+CT -->> C -- : 18: return
+C -> CT ++ : 19: tìm điểm cao nhất (timDiemCaoNhat)
+CT -->> C -- : 20: return
+C -> CT ++ : 21: tìm điểm thấp nhất (timDiemThapNhat)
+CT -->> C -- : 22: return
+C -->> F -- : 23: trả về kết quả và chỉ số điểm
+F -->> ND : 24: hiển thị danh sách kết quả và chỉ số điểm
+
+opt Người dùng chọn sắp xếp
+  ND -> F : 25: chọn thứ tự sắp xếp theo điểm
+  F -->> ND : 26: hiển thị danh sách theo thứ tự đã chọn
+end
+deactivate F
+@enduml

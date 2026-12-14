@@ -1,0 +1,70 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Lập lịch chiếu
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormLapLichChieu <<view>> {
+  - controller : LapLichChieuController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + chonKhoangGio() : void
+  + xacNhanLich() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class LapLichChieuController <<controller>> {
+  --
+  + timPhongRanh(batDau : LocalDateTime,\nketThuc : LocalDateTime) :\nList<PhongChieu>
+  + layPhim() : List<Phim>
+  + themPhim(phim : Phim) : boolean
+  + lapLich(suat : SuatChieu) : boolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class Phim <<entity>> {
+  - maPhim : String
+  - tenPhim : String
+  - theLoai : String
+  - thoiLuong : int
+  - moTa : String
+  --
+  + layDangChieu() : List<Phim>
+  + them() : boolean
+}
+class PhongChieu <<entity>> {
+  - maPhong : String
+  - tenPhong : String
+  - soCho : int
+  --
+  + timPhongRanh(batDau : LocalDateTime,\nketThuc : LocalDateTime) :\nList<PhongChieu>
+}
+}
+together {
+class SuatChieu <<entity>> {
+  - maSuatChieu : String
+  - batDau : LocalDateTime
+  - ketThuc : LocalDateTime
+  - phim : Phim
+  - phongChieu : PhongChieu
+  --
+  + kiemTraKhongTrung() : boolean
+  + luu() : boolean
+}
+}
+Phim -[hidden]right- PhongChieu
+Phim -[hidden]down- SuatChieu
+}
+Phim "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "0..*" SuatChieu
+FormLapLichChieu ..down.> LapLichChieuController
+LapLichChieuController ..down.> Phim
+LapLichChieuController ..down.> PhongChieu
+LapLichChieuController ..down.> SuatChieu
+FormLapLichChieu -[hidden]down- LapLichChieuController
+LapLichChieuController -[hidden]down- Phim
+LapLichChieuController -[hidden]down- PhongChieu
+@enduml

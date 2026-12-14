@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Quản lý" as actor
+rectangle "Hệ thống" {
+usecase "Thống kê nhà cung cấp theo lượng nhập" as main
+usecase "Chọn khoảng thống kê" as u0
+main ..> u0 : <<include>>
+usecase "Tổng hợp số lượng nhập" as u1
+main ..> u1 : <<include>>
+usecase "Xem chi tiết phát sinh" as u2
+main ..> u2 : <<include>>
+}
+actor -- main
+@enduml

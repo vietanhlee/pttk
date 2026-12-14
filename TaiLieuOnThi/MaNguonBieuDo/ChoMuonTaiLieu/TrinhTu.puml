@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên thư viện" as actor
+boundary "FormChoMuonTaiLieu" as view
+control "ChoMuonTaiLieuController" as controller
+entity TheBanDoc
+entity ChiTietMuon
+entity PhieuMuon
+actor -> view : 1. quetThe(ma)
+view -> controller : 2. timThe(ma)
+controller -> TheBanDoc : 3. timTheoMa(ma)
+TheBanDoc --> controller : the
+controller --> view : the
+loop [còn tài liệu mượn]
+actor -> view : 4. quetTaiLieu(ma)
+view -> controller : 5. chonTaiLieu(dong, phieu)
+controller -> ChiTietMuon : 6. kiemTraCoTheMuon()
+ChiTietMuon --> controller : hopLe
+controller -> PhieuMuon : 7. themDong(dong)
+end
+controller --> view : hopLe
+actor -> view : 8. xacNhan()
+view -> controller : 9. choMuon(phieu)
+controller -> PhieuMuon : 10. luu()
+note right: opt [phiếu hợp lệ]
+PhieuMuon --> controller : daLuu
+controller --> view : thanhCong
+view -> controller : 11. inPhieu(phieu)
+note right: opt [đã lưu]
+@enduml

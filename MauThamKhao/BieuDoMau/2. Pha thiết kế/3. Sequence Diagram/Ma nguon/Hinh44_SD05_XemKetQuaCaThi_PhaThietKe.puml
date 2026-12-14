@@ -1,0 +1,58 @@
+@startuml
+!include style.iuml
+
+actor "Người dùng" as ND
+boundary "frmXemKetQua : FormXemKetQua" as F
+control "ctlKetQua : KetQuaController" as C
+entity "tk : TaiKhoan" as TK
+entity "gv : GiangVien" as G
+entity "ca : CaThi" as CT
+entity "bt : BaiThi" as BT
+
+activate ND
+ND -> F ++ : 1: chọn "Xem kết quả ca thi"
+F -> F : 2: hienThiFormXemKetQua()
+F -> C ++ : 3: layCaThiDaKetThuc(tk)
+C -> TK ++ : 4: kiemTraVaiTro(GIANG_VIEN)
+TK -->> C -- : 5: return kq
+alt Giảng viên
+  loop với mỗi ca thi
+    C -> G ++ : 6a: kiemTraPhuTrach(ca)
+    G -->> C -- : 7a: return kq
+  end
+else Quản trị viên
+  C -> C : 6b: lấy mọi ca thi
+end
+loop với mỗi ca thi được xem
+  C -> CT ++ : 8: daKetThuc()
+  CT -->> C -- : 9: return kq
+end
+C -->> F -- : 10: return dsCaThi
+F -> F : 11: hienThiDanhSachCaThi(dsCaThi)
+
+ND -> F : 12: nhập từ khóa tìm kiếm, lọc
+F -> F : 13: xuLyTimKiem()
+ND -> F : 14: chọn ca thi
+F -> F : 15: xuLyChonCaThi()
+F -> C ++ : 16: xemKetQua(tk, ca)
+C -->> F -- : 17: return dsKetQua
+F -> C ++ : 18: tinhChiSoDiem(ca)
+loop với mỗi bài thi
+  C -> BT ++ : 19: laBaiHopLe()
+  BT -->> C -- : 20: return kq
+end
+C -> CT ++ : 21: tinhDiemTrungBinh()
+CT -->> C -- : 22: return diemTrungBinh
+C -> CT ++ : 23: timDiemCaoNhat()
+CT -->> C -- : 24: return diemCaoNhat
+C -> CT ++ : 25: timDiemThapNhat()
+CT -->> C -- : 26: return diemThapNhat
+C -->> F -- : 27: return chiSoDiem
+F -> F : 28: hienThiKetQua(ca, dsKetQua)
+
+opt Người dùng chọn sắp xếp
+  ND -> F : 29: chọn thứ tự sắp xếp theo điểm
+  F -> F : 30: xuLySapXep()
+end
+deactivate F
+@enduml

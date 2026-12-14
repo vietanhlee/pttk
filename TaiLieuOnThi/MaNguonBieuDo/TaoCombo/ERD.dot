@@ -1,0 +1,9 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+Combo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>Combo</B></TD></TR><TR><TD ALIGN="LEFT">PK maCombo</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenCombo</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">moTa</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+ThanhPhanCombo [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>ThanhPhanCombo</B></TD></TR><TR><TD ALIGN="LEFT">PK maThanhPhan</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maCombo</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maMonAn</TD><TD>VARCHAR(30)</TD></TR></TABLE>>];
+MonAn [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>MonAn</B></TD></TR><TR><TD ALIGN="LEFT">PK maMonAn</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenMonAn</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">theLoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR><TR><TD ALIGN="LEFT">moTa</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+Combo -> ThanhPhanCombo [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowtee, taillabel="1", headlabel="1..*"];
+MonAn -> ThanhPhanCombo [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+}

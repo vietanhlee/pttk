@@ -1,0 +1,34 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Đặt lịch hẹn gara
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormDatLichHen" as view
+control "ctrl:DatLichHenController" as controller
+entity "lichHen:LichHen" as LichHen
+actor -> view : 1. chonNgayGio(thoiDiem)
+activate view
+deactivate view
+actor -> view : 2. nhapThongTinVaXacNhan()
+activate view
+view -> controller : 3. dat(yeuCau)
+activate controller
+controller -> LichHen : 4. kiemTraHopLe()
+activate LichHen
+LichHen --> controller : hopLe
+deactivate LichHen
+alt hợp lệ
+controller -> LichHen : 5. luu()
+activate LichHen
+LichHen --> controller : daLuu
+deactivate LichHen
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

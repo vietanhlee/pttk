@@ -1,0 +1,66 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Lập lịch chiếu
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormLapLichChieu" as view
+control "ctrl:LapLichChieuController" as controller
+entity "phongChieu:PhongChieu" as PhongChieu
+entity "phim:Phim" as Phim
+entity "suatChieu:SuatChieu" as SuatChieu
+actor -> view : 1. chonKhoangGio()
+activate view
+view -> controller : 2. timPhongRanh(batDau, ketThuc)
+activate controller
+controller -> PhongChieu : 3. timPhongRanh(batDau, ketThuc)
+activate PhongChieu
+PhongChieu --> controller : dsPhong
+deactivate PhongChieu
+controller --> view : dsPhong
+deactivate controller
+view -> controller : 4. layPhim()
+activate controller
+controller -> Phim : 5. layDangChieu()
+activate Phim
+Phim --> controller : dsPhim
+deactivate Phim
+controller --> view : dsPhim
+deactivate controller
+opt chưa có phim
+view -> controller : 6. themPhim(phim)
+activate controller
+alt thông tin thêm mới hợp lệ
+controller -> Phim : 7. them()
+activate Phim
+Phim --> controller : daThem
+deactivate Phim
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : daThem
+deactivate controller
+end
+deactivate view
+actor -> view : 8. xacNhanLich()
+activate view
+view -> controller : 9. lapLich(suat)
+activate controller
+controller -> SuatChieu : 10. kiemTraKhongTrung()
+activate SuatChieu
+SuatChieu --> controller : khongTrung
+deactivate SuatChieu
+alt không trùng lịch
+controller -> SuatChieu : 11. luu()
+activate SuatChieu
+SuatChieu --> controller : daLuu
+deactivate SuatChieu
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

@@ -1,0 +1,26 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=1.0, ranksep=0.9, dpi=200, pad=0.25, bgcolor=white, compound=true, forcelabels=true];
+node [fontname="Arial", fontsize=13];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+i0 [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=m];
+cl [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Chưa làm&nbsp;&nbsp;</TD></TR></TABLE>>];
+subgraph cluster_dl {
+ label="Đang làm"; labeljust=c; fontname="Arial"; fontsize=13; style="rounded,filled"; fillcolor="#7ACFF5"; color="#3C7FB1"; margin=24;
+i1 [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=m];
+tl [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Đang trả lời&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;chọn đáp án / lưu đáp án&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+gd [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Gián đoạn&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / giữ đáp án đã lưu&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+i1 -> tl;
+ tl -> gd [taillabel="mất kết nối", labelangle=-54.9, labeldistance=5.21];
+ gd -> tl [taillabel="đăng nhập lại /\nkhôi phục bài làm", labelangle=-64.0, labeldistance=6.85];
+}
+dn [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;Đã nộp&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / chấm điểm&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+f1 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+f2 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true, group=m];
+i0 -> cl [taillabel="gán sinh viên vào ca thi", labelangle=-80.5, labeldistance=8.48];
+cl -> i1 [lhead=cluster_dl, taillabel="nhấn \"Bắt đầu thi\" [ca đang diễn ra]", labelangle=-85.5, labeldistance=12.81];
+cl -> f1 [taillabel="ca thi kết thúc", labelangle=24.1, labeldistance=5.39];
+{rank=same; cl; f1;}
+gd -> dn [ltail=cluster_dl, taillabel="nộp bài [xác nhận]", labelangle=-55.8, labeldistance=7.82];
+gd -> dn [ltail=cluster_dl, taillabel="hết giờ / tự động thu bài", labelangle=63.1, labeldistance=9.73];
+dn -> f2;
+}

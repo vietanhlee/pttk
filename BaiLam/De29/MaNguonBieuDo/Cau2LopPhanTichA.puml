@@ -1,0 +1,27 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Đặt lịch hẹn gara
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + kiemTraHopLe()
+}
+class LichHen {
+  - maLichHen
+  - thoiDiem
+  - khachHang
+  - trangThai
+  --
+  + kiemTraHopLe()
+  + luu()
+}
+}
+KhachHang -[hidden]right- LichHen
+KhachHang "1" -right- "0..*" LichHen
+@enduml

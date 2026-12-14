@@ -1,0 +1,133 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Mua vé trực tuyến
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormMuaVeTrucTuyen <<view>> {
+  - controller : MuaVeTrucTuyenController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + moMuaVe() : void
+  + chonPhim(maPhim : String) : void
+  + chonSuat(maSuat : String) : void
+  + chonGhe(maGhe : String) : void
+  + xacNhanThanhToan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class MuaVeTrucTuyenController <<controller>> {
+  --
+  + layPhim() : List<Phim>
+  + laySuatChieu(maPhim : String) :\nList<SuatChieu>
+  + layGheTrong(suat : SuatChieu) : List<Ghe>
+  + kiemTraThe(the : TheThanhVien) : boolean
+  + muaVe(ve : Ve, hoaDon : HoaDonVe) :\nboolean
+  + inVeVaHoaDon(ve : Ve, hoaDon : HoaDonVe) :\nvoid
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class Phim <<entity>> {
+  - maPhim : String
+  - tenPhim : String
+  - theLoai : String
+  - thoiLuong : int
+  - moTa : String
+  --
+  + layDangChieu() : List<Phim>
+}
+class PhongChieu <<entity>> {
+  - maPhong : String
+  - tenPhong : String
+  - soCho : int
+  --
+  + timPhongRanh(batDau : LocalDateTime,\nketThuc : LocalDateTime) :\nList<PhongChieu>
+}
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + kiemTraHopLe() : boolean
+}
+}
+together {
+class SuatChieu <<entity>> {
+  - maSuatChieu : String
+  - batDau : LocalDateTime
+  - ketThuc : LocalDateTime
+  - phim : Phim
+  - phongChieu : PhongChieu
+  --
+  + layTheoPhim(maPhim : String) :\nList<SuatChieu>
+  + layGheTrong() : List<Ghe>
+}
+class Ghe <<entity>> {
+  - maGhe : String
+  - hang : String
+  - soGhe : int
+  - phongChieu : PhongChieu
+  --
+  + layTheoPhong(maPhong : String) : List<Ghe>
+}
+class HoaDonVe <<entity>> {
+  - maHoaDonVe : String
+  - ngayLap : LocalDateTime
+  - tongTien : BigDecimal
+  - khachHang : KhachHang
+  - dsVe : List<Ve>
+  --
+  + luu() : boolean
+}
+}
+together {
+class Ve <<entity>> {
+  - maVe : String
+  - suatChieu : SuatChieu
+  - ghe : Ghe
+  - hoaDonVe : HoaDonVe
+  - giaVe : BigDecimal
+  --
+  + kiemTraGheConTrong() : boolean
+  + luu() : boolean
+}
+class TheThanhVien <<entity>> {
+  - maThe : String
+  - khachHang : KhachHang
+  - trangThai : String
+  --
+  + kiemTraHieuLuc() : boolean
+}
+}
+Phim -[hidden]right- PhongChieu
+PhongChieu -[hidden]right- KhachHang
+SuatChieu -[hidden]right- Ghe
+Ghe -[hidden]right- HoaDonVe
+Ve -[hidden]right- TheThanhVien
+Phim -[hidden]down- SuatChieu
+SuatChieu -[hidden]down- Ve
+}
+Phim "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "1..*" Ghe
+SuatChieu "1" -down- "0..*" Ve
+Ghe "1" -down- "0..*" Ve
+HoaDonVe "1" *-down- "1..*" Ve
+KhachHang "0..1" -down- "0..*" HoaDonVe
+KhachHang "1" -down- "0..1" TheThanhVien
+FormMuaVeTrucTuyen ..down.> MuaVeTrucTuyenController
+MuaVeTrucTuyenController ..down.> HoaDonVe
+MuaVeTrucTuyenController ..down.> Phim
+MuaVeTrucTuyenController ..down.> SuatChieu
+MuaVeTrucTuyenController ..down.> TheThanhVien
+MuaVeTrucTuyenController ..down.> Ve
+FormMuaVeTrucTuyen -[hidden]down- MuaVeTrucTuyenController
+MuaVeTrucTuyenController -[hidden]down- Phim
+MuaVeTrucTuyenController -[hidden]down- PhongChieu
+MuaVeTrucTuyenController -[hidden]down- KhachHang
+@enduml

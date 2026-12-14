@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormTaoCombo" as view
+control "TaoComboController" as controller
+entity MonAn
+entity ThanhPhanCombo
+entity Combo
+loop [còn món cho combo]
+actor -> view : 1. chonMon(tuKhoa)
+view -> controller : 2. timMon(tuKhoa)
+controller -> MonAn : 3. timTheoTenHoacTheLoai(tuKhoa)
+MonAn --> controller : dsMon
+controller --> view : dsMon
+view -> controller : 4. themThanhPhan(combo, dong)
+controller -> ThanhPhanCombo : 5. kiemTraTrungMon()
+ThanhPhanCombo --> controller : trungMon
+controller -> Combo : 6. themThanhPhan(dong)
+end
+controller --> view : hopLe
+actor -> view : 7. xacNhan()
+view -> controller : 8. taoCombo(combo)
+controller -> Combo : 9. luu()
+note right: opt [combo hợp lệ]
+Combo --> controller : daLuu
+controller --> view : thanhCong
+@enduml

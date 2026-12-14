@@ -1,0 +1,65 @@
+@startuml
+!include style.iuml
+
+actor "Giảng viên" as GV
+boundary "frmTaoCaThi : FormTaoCaThi" as F
+control "ctlCaThi : CaThiController" as C
+entity "de : DeThi" as DT
+entity "lop : Lop" as L
+entity "ca : CaThi" as CT
+entity "sv : SinhVien" as SV
+entity "bt : BaiThi" as BT
+
+activate GV
+GV -> F ++ : 1: chọn "Tạo ca thi"
+F -> F : 2: hienThiFormTaoCaThi()
+F -> C ++ : 3: layDeThiCoTheDung(gv)
+loop với mỗi đề của giảng viên
+  C -> DT ++ : 4: coTheSuDung()
+  DT -->> C -- : 5: return kq
+end
+C -->> F -- : 6: return dsDeThi
+F -> C ++ : 7: layDanhSachLop()
+C -->> F -- : 8: return dsLop
+
+GV -> F : 9: nhập tên ca, chọn đề, giờ bắt đầu và thời gian làm bài
+F -> F : 10: xuLyNhapThoiGian()
+F -> C ++ : 11: tinhGioKetThuc(thoiGianBatDau, thoiLuong)
+C -> CT ++ : 12: tinhThoiGianKetThuc()
+CT -->> C -- : 13: return thoiGianKetThuc
+C -->> F -- : 14: return thoiGianKetThuc
+F -> F : 15: hienThiGioKetThuc(thoiGianKetThuc)
+
+GV -> F : 16: chọn lớp
+F -> F : 17: xuLyChonLop()
+F -> C ++ : 18: laySinhVienCuaLop(lop)
+C -> L ++ : 19: laySinhVien()
+L -->> C -- : 20: return dsSinhVien
+C -->> F -- : 21: return dsSinhVien
+F -> F : 22: hienThiDanhSachSinhVien(dsSinhVien)
+
+GV -> F : 23: tích chọn sinh viên và nhấn "Tạo ca thi"
+F -> F : 24: xuLyTaoCaThi()
+F -> C ++ : 25: taoCaThi(gv, tenCaThi, de, thoiGianBatDau, thoiLuong, dsSinhVienChon)
+C -> CT ++ : 26: kiemTraThoiGian()
+CT -->> C -- : 27: return kq
+
+alt kq = true và đã chọn sinh viên
+  loop với mỗi sv trong dsSinhVienChon
+    C -> CT ++ : 28a: themSinhVien(sv)
+    CT -> SV ++ : 29a: daCoTrongCa(ca)
+    SV -->> CT -- : 30a: return false
+    CT -> BT ++ : 31a: khoiTao(ca, sv)
+    BT -->> CT -- : 32a: return
+    CT -->> C -- : 33a: return
+  end
+  C -> C : 34a: lưu ca thi và giảng viên phụ trách
+  C -->> F : 35a: return ca
+  F -> F : 36a: hienThiThongBao("Tạo ca thi thành công")
+else thời gian không hợp lệ hoặc chưa chọn sinh viên
+  C -->> F : 28b: return null
+  F -> F : 29b: hienThiThongBao(thông báo lỗi)
+end
+deactivate C
+deactivate F
+@enduml

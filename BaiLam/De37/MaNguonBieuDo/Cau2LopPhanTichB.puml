@@ -1,0 +1,63 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Thống kê nhà cung cấp theo lượng nhập
+top to bottom direction
+together {
+class NhaCungCap {
+  - maNhaCungCap
+  - tenNhaCungCap
+  - soDienThoai
+  - diaChi
+  --
+  + thongKe()
+  + layPhatSinh()
+}
+class NhanVien {
+  - maNhanVien
+  - hoTen
+  - vaiTro
+  --
+  + kiemTraQuyen()
+}
+}
+together {
+class PhieuNhap {
+  - maPhieuNhap
+  - ngayNhap
+  - nhaCungCap
+  - nhanVien
+  - tongTien
+  - dsChiTietPhieuNhap
+  --
+  + layChiTiet()
+}
+}
+together {
+class MatHang {
+  - maMatHang
+  - tenMatHang
+  - moTa
+  - donGia
+  - soLuongTon
+  --
+  + layChiTiet()
+}
+class ChiTietPhieuNhap {
+  - maChiTiet
+  - phieuNhap
+  - matHang
+  - soLuong
+  - donGia
+  --
+  + tinhThanhTien()
+}
+}
+NhaCungCap -[hidden]right- NhanVien
+MatHang -[hidden]right- ChiTietPhieuNhap
+NhaCungCap -[hidden]down- PhieuNhap
+PhieuNhap -[hidden]down- MatHang
+NhaCungCap "1" -down- "0..*" PhieuNhap
+NhanVien "1" -down- "0..*" PhieuNhap
+PhieuNhap "1" *-down- "1..*" ChiTietPhieuNhap
+MatHang "1" -right- "0..*" ChiTietPhieuNhap
+@enduml

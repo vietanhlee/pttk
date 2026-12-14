@@ -1,0 +1,83 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Thanh toán tại gara
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormThanhToanGara" as view
+control "ctrl:ThanhToanGaraController" as controller
+entity "khachHang:KhachHang" as KhachHang
+entity "phieuSuaChua:PhieuSuaChua" as PhieuSuaChua
+actor -> view : 1. timKhach(tuKhoa)
+activate view
+view -> controller : 2. timKhach(tuKhoa)
+activate controller
+controller -> KhachHang : 3. timTheoTen(tuKhoa)
+activate KhachHang
+KhachHang --> controller : dsKhach
+deactivate KhachHang
+controller --> view : dsKhach
+deactivate controller
+deactivate view
+actor -> view : 4. chonKhach(maKhachHang)
+activate view
+view -> controller : 5. layLanSua(maKhachHang)
+activate controller
+controller -> PhieuSuaChua : 6. layChuaThanhToan(maKhachHang)
+activate PhieuSuaChua
+PhieuSuaChua --> controller : dsPhieu
+deactivate PhieuSuaChua
+controller --> view : dsPhieu
+deactivate controller
+view -> controller : 7. layChiTiet(ma)
+activate controller
+controller -> PhieuSuaChua : 8. layChiTiet(ma)
+activate PhieuSuaChua
+PhieuSuaChua --> controller : phieu
+deactivate PhieuSuaChua
+controller --> view : phieu
+deactivate controller
+opt cần bổ sung dịch vụ
+view -> controller : 9. boSungDichVu(phieu, dong)
+activate controller
+controller -> PhieuSuaChua : 10. themDichVu(dong)
+activate PhieuSuaChua
+deactivate PhieuSuaChua
+deactivate controller
+end
+opt cần bổ sung phụ tùng
+view -> controller : 11. boSungPhuTung(phieu, dong)
+activate controller
+controller -> PhieuSuaChua : 12. themPhuTung(dong)
+activate PhieuSuaChua
+deactivate PhieuSuaChua
+controller -> PhieuSuaChua : 13. tinhTongTien()
+activate PhieuSuaChua
+PhieuSuaChua --> controller : tongTien
+deactivate PhieuSuaChua
+deactivate controller
+end
+deactivate view
+actor -> view : 14. xacNhan()
+activate view
+view -> controller : 15. thanhToan(phieu)
+activate controller
+alt hợp lệ và chưa thanh toán
+controller -> PhieuSuaChua : 16. xacNhanThanhToan()
+activate PhieuSuaChua
+PhieuSuaChua --> controller : daThanhToan
+deactivate PhieuSuaChua
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã xác nhận
+view -> controller : 17. inHoaDon(phieu)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

@@ -1,0 +1,6 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+DichVu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>DichVu</B></TD></TR><TR><TD ALIGN="LEFT">PK maDichVu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenDichVu</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">moTa</TD><TD>VARCHAR(255)</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR></TABLE>>];
+PhuTung [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>PhuTung</B></TD></TR><TR><TD ALIGN="LEFT">PK maPhuTung</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenPhuTung</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR><TR><TD ALIGN="LEFT">soLuongTon</TD><TD>INT</TD></TR></TABLE>>];
+}

@@ -1,0 +1,95 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích - Bán vé tại quầy
+top to bottom direction
+together {
+class Phim {
+  - maPhim
+  - tenPhim
+  - theLoai
+  - thoiLuong
+  - moTa
+  --
+  + timTheoTen()
+}
+class PhongChieu {
+  - maPhong
+  - tenPhong
+  - soCho
+  --
+  + timPhongRanh()
+}
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + kiemTraHopLe()
+}
+}
+together {
+class SuatChieu {
+  - maSuatChieu
+  - batDau
+  - ketThuc
+  - phim
+  - phongChieu
+  --
+  + layTheoPhim()
+  + layGheTrong()
+}
+class Ghe {
+  - maGhe
+  - hang
+  - soGhe
+  - phongChieu
+  --
+  + layTheoPhong()
+}
+class HoaDonVe {
+  - maHoaDonVe
+  - ngayLap
+  - tongTien
+  - khachHang
+  - dsVe
+  --
+  + luu()
+}
+}
+together {
+class Ve {
+  - maVe
+  - suatChieu
+  - ghe
+  - hoaDonVe
+  - giaVe
+  --
+  + kiemTraGheConTrong()
+  + luu()
+}
+class TheThanhVien {
+  - maThe
+  - khachHang
+  - trangThai
+  --
+  + kiemTraHieuLuc()
+}
+}
+Phim -[hidden]right- PhongChieu
+PhongChieu -[hidden]right- KhachHang
+SuatChieu -[hidden]right- Ghe
+Ghe -[hidden]right- HoaDonVe
+Ve -[hidden]right- TheThanhVien
+Phim -[hidden]down- SuatChieu
+SuatChieu -[hidden]down- Ve
+Phim "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "1..*" Ghe
+SuatChieu "1" -down- "0..*" Ve
+Ghe "1" -down- "0..*" Ve
+HoaDonVe "1" *-down- "1..*" Ve
+KhachHang "0..1" -down- "0..*" HoaDonVe
+KhachHang "1" -down- "0..1" TheThanhVien
+@enduml

@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+package view {
+class FormDangKyTheBanDoc
+}
+package controller {
+class DangKyTheBanDocController
+}
+package entity {
+class BanDoc
+class TheBanDoc
+}
+view ..> controller
+controller ..> entity
+@enduml

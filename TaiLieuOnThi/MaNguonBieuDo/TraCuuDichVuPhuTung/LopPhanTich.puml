@@ -1,0 +1,26 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích - Tra cứu dịch vụ/phụ tùng
+top to bottom direction
+together {
+class DichVu {
+  - maDichVu
+  - tenDichVu
+  - moTa
+  - donGia
+  --
+  + timTheoTen()
+  + layChiTiet()
+}
+class PhuTung {
+  - maPhuTung
+  - tenPhuTung
+  - donGia
+  - soLuongTon
+  --
+  + timTheoTen()
+  + layChiTiet()
+}
+}
+DichVu -[hidden]right- PhuTung
+@enduml

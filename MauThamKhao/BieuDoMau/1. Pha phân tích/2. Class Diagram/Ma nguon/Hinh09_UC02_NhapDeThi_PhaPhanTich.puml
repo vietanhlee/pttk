@@ -1,0 +1,91 @@
+@startuml
+
+
+' =========================
+' STYLE
+' =========================
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam nodesep 100
+skinparam ranksep 115
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultFontColor #111111
+
+' Chỉ tên class in đậm
+skinparam classFontStyle bold
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor #000000
+    BorderThickness 1
+
+    FontColor #111111
+    AttributeFontColor #111111
+
+    ArrowColor #000000
+    StereotypeFontColor #111111
+}
+
+hide circle
+
+
+' =========================
+' CLASSES
+' =========================
+
+class GiangVien {
+    - maGiangVien
+    - hoTen
+    - email
+    - taiKhoan
+    --
+    + themDeThi()
+}
+
+class DeThi {
+    - maDeThi
+    - tenDeThi
+    - giangVien
+    - dsCauHoi
+    - ngayTao
+    - trangThai
+    --
+    + themCauHoi()
+    + kiemTraHopLe()
+}
+
+class CauHoi {
+    - maCauHoi
+    - deThi
+    - noiDung
+    - thuTu
+    - dsDapAn
+    --
+    + themDapAn()
+    + coDapAnDung()
+}
+
+class DapAn {
+    - maDapAn
+    - cauHoi
+    - noiDung
+    - laDapAnDung
+    --
+    + danhDauDung()
+}
+
+
+' =========================
+' ASSOCIATIONS
+' =========================
+
+GiangVien "1" -right- "0..*" DeThi
+DeThi "1" *-right- "1..*" CauHoi
+CauHoi "1" *-down- "2..*" DapAn
+
+@enduml

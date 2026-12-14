@@ -1,0 +1,172 @@
+@startuml
+
+' =========================
+' STYLE
+' =========================
+top to bottom direction
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam nodesep 60
+skinparam ranksep 90
+
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam defaultFontColor #111111
+
+' Chỉ tên class in đậm
+skinparam classFontStyle bold
+
+skinparam class {
+    BackgroundColor #7ACFF5
+    BorderColor #000000
+    BorderThickness 1
+    FontColor #111111
+    AttributeFontColor #111111
+    ArrowColor #000000
+    StereotypeFontColor #111111
+}
+
+skinparam package {
+    BackgroundColor #FFFFFF
+    BorderColor #707070
+    BorderThickness 1.5
+    FontColor #111111
+    FontStyle bold
+}
+
+hide circle
+
+
+' =========================
+' VIEW
+' =========================
+
+package "Tầng giao diện (View)" as View <<Rectangle>> {
+
+    class FormLamBai {
+        - sinhVien : SinhVien
+        - caThi : CaThi
+        - baiThi : BaiThi
+        - dsCauHoi : List<CauHoi>
+        - thoiGianConLai : Integer
+        - thongBao : String
+        --
+        + hienThiThongTinCaThi(sv : SinhVien, ca : CaThi) : void
+        + xuLyBatDauThi() : void
+        + hienThiDeThi(bt : BaiThi, ds : List<CauHoi>) : void
+        + demNguoc() : void
+        + xuLyChonDapAn(ch : CauHoi, da : DapAn) : void
+        + capNhatKhungMini(ch : CauHoi) : void
+        + xuLyNopBai() : void
+        + hienThiKetQua(bt : BaiThi) : void
+    }
+
+}
+
+' =========================
+' CONTROLLER
+' =========================
+
+package "Tầng điều khiển (Controller)" as Controller <<Rectangle>> {
+
+    class LamBaiController {
+        --
+        + layCaThi(sv : SinhVien) : CaThi
+        + batDauLamBai(sv : SinhVien, ca : CaThi) : BaiThi
+        + luuDapAn(bt : BaiThi, ch : CauHoi, da : DapAn) : void
+        + nopBai(bt : BaiThi) : BaiThi
+    }
+
+}
+
+' =========================
+' MODEL
+' =========================
+
+package "Tầng thực thể (Model)" as Model <<Rectangle>> {
+
+    class SinhVien {
+        - maSinhVien : String
+        - hoTen : String
+        - lop : Lop
+        - taiKhoan : TaiKhoan
+        --
+        + layCaThiDuocGan() : CaThi
+    }
+
+    class CaThi {
+        - maCaThi : String
+        - tenCaThi : String
+        - deThi : DeThi
+        - thoiGianBatDau : LocalDateTime
+        - thoiLuong : Integer
+        - thoiGianKetThuc : LocalDateTime
+        - choPhepXemDiem : boolean
+        - trangThai : TrangThaiCaThi
+        - dsBaiThi : List<BaiThi>
+        - dsGiangVienPhuTrach : List<GiangVien>
+        --
+        + dangDienRa() : boolean
+    }
+
+    class BaiThi {
+        - maBaiThi : String
+        - caThi : CaThi
+        - sinhVien : SinhVien
+        - thoiGianBatDau : LocalDateTime
+        - thoiGianNop : LocalDateTime
+        - diem : Double
+        - trangThai : TrangThaiBaiThi
+        - dsCauTraLoi : List<CauTraLoi>
+        --
+        + batDau() : void
+        + luuDapAn(ch : CauHoi, da : DapAn) : void
+        + nopBai() : void
+        + chamDiem() : Double
+    }
+
+    class CauTraLoi {
+        - baiThi : BaiThi
+        - cauHoi : CauHoi
+        - dapAnChon : DapAn
+        - thoiDiemChon : LocalDateTime
+        --
+        + capNhatDapAn(da : DapAn) : void
+        + laCauDung() : boolean
+    }
+
+}
+
+' =========================
+' VIEW -> CONTROLLER
+' =========================
+
+FormLamBai ..down.> LamBaiController
+
+' =========================
+' CONTROLLER -> MODEL
+' =========================
+
+LamBaiController ..down.> SinhVien
+LamBaiController ..down.> CaThi
+LamBaiController ..down.> BaiThi
+LamBaiController ..down.> CauTraLoi
+
+' =========================
+' MODEL RELATIONSHIPS
+' =========================
+
+CaThi "1" *-right- "0..*" BaiThi
+SinhVien "1" -down- "0..*" BaiThi
+BaiThi "1" *-down- "0..*" CauTraLoi
+
+' =========================
+' BO CUC
+' =========================
+
+FormLamBai -[hidden]down- LamBaiController
+
+@enduml

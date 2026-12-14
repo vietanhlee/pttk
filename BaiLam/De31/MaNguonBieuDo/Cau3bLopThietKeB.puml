@@ -1,0 +1,102 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Thống kê nhà cung cấp theo lượng nhập
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormNhaCungCapTheoLuongNhap <<view>> {
+  - controller :\nNhaCungCapTheoLuongNhapController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + chonKhoangNgay(tuNgay : LocalDate, denNgay\n: LocalDate) : void
+  + chonDoiTuong(maDoiTuong : String) : void
+  + chonPhatSinh(ma : String) : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class NhaCungCapTheoLuongNhapController <<controller>> {
+  --
+  + xemThongKe(tuNgay : LocalDate, denNgay :\nLocalDate) : List<DongThongKe>
+  + layPhatSinh(maDoiTuong : String, tuNgay :\nLocalDate, denNgay : LocalDate) :\nList<PhieuNhap>
+  + xemChiTiet(ma : String) : PhieuNhap
+}
+}
+package "Tầng thực thể (Entity) và dữ liệu trả về (DTO)" as TangEntity {
+together {
+class NhaCungCap <<entity>> {
+  - maNhaCungCap : String
+  - tenNhaCungCap : String
+  - soDienThoai : String
+  - diaChi : String
+  --
+  + thongKe(tuNgay : LocalDate, denNgay :\nLocalDate) : List<DongThongKe>
+  + layPhatSinh(maDoiTuong : String, tuNgay :\nLocalDate, denNgay : LocalDate) :\nList<PhieuNhap>
+}
+class NhanVien <<entity>> {
+  - maNhanVien : String
+  - hoTen : String
+  - vaiTro : String
+  --
+  + kiemTraQuyen(chucNang : String) : boolean
+}
+class DongThongKe <<dto>> {
+  - maDoiTuong : String
+  - tenDoiTuong : String
+  - giaTri : BigDecimal
+  --
+  + layGiaTri() : BigDecimal
+}
+}
+together {
+class PhieuNhap <<entity>> {
+  - maPhieuNhap : String
+  - ngayNhap : LocalDateTime
+  - nhaCungCap : NhaCungCap
+  - nhanVien : NhanVien
+  - tongTien : BigDecimal
+  - dsChiTietPhieuNhap :\nList<ChiTietPhieuNhap>
+  --
+  + layChiTiet(ma : String) : PhieuNhap
+}
+}
+together {
+class PhuTung <<entity>> {
+  - maPhuTung : String
+  - tenPhuTung : String
+  - donGia : BigDecimal
+  - soLuongTon : int
+  --
+  + layChiTiet(ma : String) : PhuTung
+}
+class ChiTietPhieuNhap <<entity>> {
+  - maChiTiet : String
+  - phieuNhap : PhieuNhap
+  - phuTung : PhuTung
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+}
+NhaCungCap -[hidden]right- NhanVien
+NhanVien -[hidden]right- DongThongKe
+PhuTung -[hidden]right- ChiTietPhieuNhap
+NhaCungCap -[hidden]down- PhieuNhap
+PhieuNhap -[hidden]down- PhuTung
+}
+NhaCungCap "1" -down- "0..*" PhieuNhap
+NhanVien "1" -down- "0..*" PhieuNhap
+PhieuNhap "1" *-down- "1..*" ChiTietPhieuNhap
+PhuTung "1" -right- "0..*" ChiTietPhieuNhap
+FormNhaCungCapTheoLuongNhap ..down.> NhaCungCapTheoLuongNhapController
+NhaCungCapTheoLuongNhapController ..down.> NhaCungCap
+NhaCungCapTheoLuongNhapController ..down.> PhieuNhap
+FormNhaCungCapTheoLuongNhap -[hidden]down- NhaCungCapTheoLuongNhapController
+NhaCungCapTheoLuongNhapController -[hidden]down- NhaCungCap
+NhaCungCapTheoLuongNhapController -[hidden]down- NhanVien
+NhaCungCapTheoLuongNhapController -[hidden]down- DongThongKe
+NhaCungCapTheoLuongNhapController ..down.> DongThongKe
+NhaCungCap ..right.> DongThongKe
+@enduml

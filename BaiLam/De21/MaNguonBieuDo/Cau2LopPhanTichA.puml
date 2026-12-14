@@ -1,0 +1,17 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Tra cứu món ăn
+top to bottom direction
+together {
+class MonAn {
+  - maMonAn
+  - tenMonAn
+  - theLoai
+  - donGia
+  - moTa
+  --
+  + timTheoTen()
+  + layChiTiet()
+}
+}
+@enduml

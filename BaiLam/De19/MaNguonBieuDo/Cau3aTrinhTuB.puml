@@ -1,0 +1,72 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Đặt món theo bàn đã đặt
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormDatMonTheoBan" as view
+control "ctrl:DatMonTheoBanController" as controller
+entity "datBan:DatBan" as DatBan
+entity "monAn:MonAn" as MonAn
+entity "chiTietGoiMon:ChiTietGoiMon" as ChiTietGoiMon
+entity "phieuGoiMon:PhieuGoiMon" as PhieuGoiMon
+actor -> view : 1. timBanDat(tuKhoa)
+activate view
+view -> controller : 2. timBanDat(tuKhoa)
+activate controller
+controller -> DatBan : 3. timTheoKhach(tuKhoa)
+activate DatBan
+DatBan --> controller : dsDatBan
+deactivate DatBan
+controller --> view : dsDatBan
+deactivate controller
+deactivate view
+actor -> view : 4. chonDatBan(maDatBan)
+activate view
+deactivate view
+loop còn dòng muốn đặt
+actor -> view : 5. chonDong(tuKhoa, soLuong)
+activate view
+view -> controller : 6. timDanhMuc(tuKhoa)
+activate controller
+controller -> MonAn : 7. timTheoTenHoacTheLoai(tuKhoa)
+activate MonAn
+MonAn --> controller : danhSach
+deactivate MonAn
+controller --> view : danhSach
+deactivate controller
+view -> controller : 8. themDong(chungTu, dong)
+activate controller
+controller -> ChiTietGoiMon : 9. kiemTraHopLe()
+activate ChiTietGoiMon
+ChiTietGoiMon --> controller : hopLe
+deactivate ChiTietGoiMon
+alt dòng hợp lệ
+controller -> PhieuGoiMon : 10. themDong(dong)
+activate PhieuGoiMon
+deactivate PhieuGoiMon
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : hopLe
+deactivate controller
+deactivate view
+end
+actor -> view : 11. xacNhan()
+activate view
+view -> controller : 12. dat(chungTu)
+activate controller
+alt danh sách hợp lệ
+controller -> PhieuGoiMon : 13. luu()
+activate PhieuGoiMon
+PhieuGoiMon --> controller : daLuu
+deactivate PhieuGoiMon
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

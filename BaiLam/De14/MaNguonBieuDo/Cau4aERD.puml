@@ -1,0 +1,73 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - CineMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity KhachHang {
+  {field} * maKhachHang : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity Phim {
+  {field} * maPhim : VARCHAR(30) <<PK>>
+  {field} tenPhim : VARCHAR(100)
+  {field} theLoai : VARCHAR(100)
+  {field} thoiLuong : INT
+  {field} moTa : VARCHAR(255)
+}
+entity PhongChieu {
+  {field} * maPhong : VARCHAR(30) <<PK>>
+  {field} tenPhong : VARCHAR(100)
+  {field} soCho : INT
+}
+entity Ghe {
+  {field} * maGhe : VARCHAR(30) <<PK>>
+  {field} hang : VARCHAR(100)
+  {field} soGhe : INT
+  {field} maPhong : VARCHAR(30) <<FK>>
+}
+entity SuatChieu {
+  {field} * maSuatChieu : VARCHAR(30) <<PK>>
+  {field} batDau : TIMESTAMP
+  {field} ketThuc : TIMESTAMP
+  {field} maPhim : VARCHAR(30) <<FK>>
+  {field} maPhong : VARCHAR(30) <<FK>>
+}
+entity TheThanhVien {
+  {field} * maThe : VARCHAR(30) <<PK>>
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+  {field} trangThai : VARCHAR(100)
+}
+entity HoaDonVe {
+  {field} * maHoaDonVe : VARCHAR(30) <<PK>>
+  {field} ngayLap : TIMESTAMP
+  {field} tongTien : DECIMAL(18,2)
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+}
+entity Ve {
+  {field} * maVe : VARCHAR(30) <<PK>>
+  {field} maSuatChieu : VARCHAR(30) <<FK>>
+  {field} maGhe : VARCHAR(30) <<FK>>
+  {field} maHoaDonVe : VARCHAR(30) <<FK>>
+  {field} giaVe : DECIMAL(18,2)
+}
+Phim ||..o{ SuatChieu
+PhongChieu ||..o{ SuatChieu
+PhongChieu ||..|{ Ghe
+SuatChieu ||..o{ Ve
+Ghe ||..o{ Ve
+HoaDonVe ||..|{ Ve
+KhachHang |o..o{ HoaDonVe
+KhachHang ||..o| TheThanhVien
+Phim -[hidden]right- PhongChieu
+PhongChieu -[hidden]right- KhachHang
+SuatChieu -[hidden]right- Ghe
+Ghe -[hidden]right- HoaDonVe
+Ve -[hidden]right- TheThanhVien
+Phim -[hidden]down- SuatChieu
+SuatChieu -[hidden]down- Ve
+@enduml

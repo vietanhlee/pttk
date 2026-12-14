@@ -1,0 +1,42 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế A - Tra cứu phim
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormTraCuuPhim <<view>> {
+  - controller : TraCuuPhimController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapTuKhoa(tuKhoa : String) : void
+  + chonDoiTuong(ma : String) : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class TraCuuPhimController <<controller>> {
+  --
+  + timKiem(tuKhoa : String) : List<Phim>
+  + xemChiTiet(ma : String) : Phim
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class Phim <<entity>> {
+  - maPhim : String
+  - tenPhim : String
+  - theLoai : String
+  - thoiLuong : int
+  - moTa : String
+  --
+  + timTheoTen(tuKhoa : String) : List<Phim>
+  + layChiTiet(ma : String) : Phim
+}
+}
+}
+FormTraCuuPhim ..down.> TraCuuPhimController
+TraCuuPhimController ..down.> Phim
+FormTraCuuPhim -[hidden]down- TraCuuPhimController
+TraCuuPhimController -[hidden]down- Phim
+@enduml

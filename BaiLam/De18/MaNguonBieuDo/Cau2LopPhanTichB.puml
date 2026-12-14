@@ -1,0 +1,39 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Đặt bàn trực tuyến
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + kiemTraHopLe()
+}
+class Ban {
+  - maBan
+  - tenBan
+  - soCho
+  --
+  + timTrong()
+}
+}
+together {
+class DatBan {
+  - maDatBan
+  - thoiDiem
+  - trangThai
+  - khachHang
+  - ban
+  --
+  + kiemTraHopLe()
+  + luu()
+}
+}
+KhachHang -[hidden]right- Ban
+KhachHang -[hidden]down- DatBan
+KhachHang "1" -down- "0..*" DatBan
+Ban "1" -down- "0..*" DatBan
+@enduml

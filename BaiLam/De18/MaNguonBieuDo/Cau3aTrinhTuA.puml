@@ -1,0 +1,31 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Thêm thông tin món ăn
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormThemDanhMuc" as view
+control "ctrl:ThemDanhMucController" as controller
+entity "monAn:MonAn" as MonAn
+actor -> view : 1. nhapThongTin()
+activate view
+view -> controller : 2. them(doiTuong)
+activate controller
+controller -> MonAn : 3. kiemTraHopLe()
+activate MonAn
+MonAn --> controller : hopLe
+deactivate MonAn
+alt hopLe
+controller -> MonAn : 4. them()
+activate MonAn
+MonAn --> controller : daLuu
+deactivate MonAn
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

@@ -1,0 +1,62 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=2.0, ranksep=0.22, dpi=200, pad=0.2, bgcolor=white];
+node [fontname="Arial", fontsize=13, color="#3C7FB1", penwidth=1];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+
+st [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=main];
+a1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn chức năng \"Tạo ca thi\"", margin="0.15,0.04", group=main];
+a2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra quyền truy cập", margin="0.15,0.04", group=main];
+a3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Lấy danh sách đề thi khả dụng", margin="0.15,0.04", group=main];
+d1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo \"Không có đề thi khả dụng\"", margin="0.15,0.04"];
+e1 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a4 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị biểu mẫu tạo ca thi", margin="0.15,0.04", group=main];
+a5 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Nhập tên ca thi, chọn đề thi", margin="0.15,0.04", group=main];
+a6 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn ngày thi, giờ bắt đầu, nhập thời gian làm bài", margin="0.15,0.04", group=main];
+a7 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Tính giờ kết thúc", margin="0.15,0.04", group=main];
+a8 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn lớp", margin="0.15,0.04", group=main];
+a9 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị danh sách sinh viên kèm ô tích chọn", margin="0.15,0.04", group=main];
+m1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a10 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Tích chọn sinh viên", margin="0.15,0.04", group=main];
+d2 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Quay về trang danh sách ca thi", margin="0.15,0.04"];
+e2 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a11 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra thông tin, thời gian và sinh viên", margin="0.15,0.04", group=main];
+d3 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo lỗi, giảng viên điều chỉnh", margin="0.15,0.04"];
+a12 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Tạo ca thi, liên kết đề thi", margin="0.15,0.04", group=main];
+a13 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Gán sinh viên được chọn vào ca thi", margin="0.15,0.04", group=main];
+a14 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo \"Tạo ca thi thành công\"", margin="0.15,0.04", group=main];
+a15 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị danh sách ca thi", margin="0.15,0.04", group=main];
+en [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true, group=main];
+st -> a1 [];
+a1 -> a2 [];
+a2 -> a3 [];
+a3 -> d1 [];
+d1 -> x1 [taillabel="[không có đề khả dụng]", labelangle=6.8, labeldistance=7.65];
+x1 -> e1 [];
+d1 -> a4 [taillabel="[có đề khả dụng]", labelangle=-77.5, labeldistance=5.53, minlen=2];
+a4 -> a5 [];
+a5 -> a6 [];
+a6 -> a7 [];
+a7 -> a8 [];
+a8 -> a9 [];
+a9 -> m1 [];
+m1 -> a10 [];
+a10 -> d2 [];
+d2 -> x2 [taillabel="[nhấn \"Hủy\"]", labelangle=9.8, labeldistance=5.28];
+x2 -> e2 [];
+d2 -> a11 [taillabel="[nhấn \"Tạo ca thi\"]", labelangle=-80.1, labeldistance=7.00, minlen=2];
+a11 -> d3 [];
+d3 -> x3 [constraint=false, taillabel="[không hợp lệ]", labelangle=-9.8, labeldistance=5.28];
+x3 -> d3 [style=invis];
+x3 -> m1 [constraint=false];
+d3 -> a12 [taillabel="[hợp lệ]", labelangle=-68.2, labeldistance=3.23, minlen=2];
+a12 -> a13 [];
+a13 -> a14 [];
+a14 -> a15 [];
+a15 -> en [];
+{rank=same; d1; x1;}
+{rank=same; d2; x2;}
+{rank=same; d3; x3;}
+}

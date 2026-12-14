@@ -1,0 +1,20 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 5a. Gói các lớp - CineMan
+skinparam packageStyle folder
+package "view" as Pview {
+class FormTraCuuPhim
+class FormLapLichChieu
+}
+package "controller" as Pcontroller {
+class TraCuuPhimController
+class LapLichChieuController
+}
+package "entity" as Pentity {
+class Phim
+class PhongChieu
+class SuatChieu
+}
+Pview ..down.> Pcontroller
+Pcontroller ..down.> Pentity
+@enduml

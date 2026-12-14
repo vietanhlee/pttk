@@ -1,0 +1,34 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Khách hàng" as actor
+boundary "FormDatHangQuaGio" as view
+control "DatHangQuaGioController" as controller
+entity MatHang
+entity ChiTietDonHang
+entity DonHang
+loop [còn dòng muốn đặt]
+actor -> view : 1. chonDong(tuKhoa, soLuong)
+view -> controller : 2. timDanhMuc(tuKhoa)
+controller -> MatHang : 3. timTheoTen(tuKhoa)
+MatHang --> controller : danhSach
+controller --> view : danhSach
+view -> controller : 4. themDong(chungTu, dong)
+controller -> ChiTietDonHang : 5. kiemTraHopLe()
+ChiTietDonHang --> controller : hopLe
+controller -> DonHang : 6. themDong(dong)
+end
+controller --> view : hopLe
+actor -> view : 7. xacNhan()
+view -> controller : 8. dat(chungTu)
+controller -> DonHang : 9. luu()
+note right: opt [danh sách hợp lệ]
+DonHang --> controller : daLuu
+controller --> view : thanhCong
+@enduml

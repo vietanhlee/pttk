@@ -1,0 +1,52 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Đăng ký thẻ bạn đọc
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormDangKyTheBanDoc <<view>> {
+  - controller : DangKyTheBanDocController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapHoSo() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class DangKyTheBanDocController <<controller>> {
+  --
+  + dangKy(hoSo : BanDoc, the : TheBanDoc) :\nboolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class BanDoc <<entity>> {
+  - maBanDoc : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  --
+  + kiemTraHopLe() : boolean
+  + them() : boolean
+}
+class TheBanDoc <<entity>> {
+  - maThe : String
+  - ngayCap : LocalDate
+  - ngayHetHan : LocalDate
+  - trangThai : String
+  - banDoc : BanDoc
+  --
+  + them() : boolean
+}
+}
+BanDoc -[hidden]right- TheBanDoc
+}
+BanDoc "1" -right- "1" TheBanDoc
+FormDangKyTheBanDoc ..down.> DangKyTheBanDocController
+DangKyTheBanDocController ..down.> BanDoc
+DangKyTheBanDocController ..down.> TheBanDoc
+FormDangKyTheBanDoc -[hidden]down- DangKyTheBanDocController
+DangKyTheBanDocController -[hidden]down- BanDoc
+DangKyTheBanDocController -[hidden]down- TheBanDoc
+@enduml

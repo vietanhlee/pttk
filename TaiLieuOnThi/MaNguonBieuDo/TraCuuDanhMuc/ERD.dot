@@ -1,0 +1,5 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+TaiLieu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>TaiLieu</B></TD></TR><TR><TD ALIGN="LEFT">PK maTaiLieu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenTaiLieu</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">tacGia</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">nhaXuatBan</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">namXuatBan</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">soLuongCon</TD><TD>INT</TD></TR></TABLE>>];
+}

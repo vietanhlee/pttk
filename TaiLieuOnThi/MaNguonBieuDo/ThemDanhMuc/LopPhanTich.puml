@@ -1,0 +1,17 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích - Thêm thông tin phim
+top to bottom direction
+together {
+class Phim {
+  - maPhim
+  - tenPhim
+  - theLoai
+  - thoiLuong
+  - moTa
+  --
+  + kiemTraHopLe()
+  + them()
+}
+}
+@enduml

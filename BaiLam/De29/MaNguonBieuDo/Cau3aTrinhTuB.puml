@@ -1,0 +1,69 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Thống kê dịch vụ/phụ tùng theo doanh thu
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormDichVuPhuTungTheoDoanhThu" as view
+control "ctrl:DichVuPhuTungTheoDoanhThuController" as controller
+entity "dichVu:DichVu" as DichVu
+entity "phuTung:PhuTung" as PhuTung
+entity "phieuSuaChua:PhieuSuaChua" as PhieuSuaChua
+actor -> view : 1. chonKhoangNgay(tuNgay, denNgay)
+activate view
+alt chọn dịch vụ
+view -> controller : 2. xemThongKe(tuNgay, denNgay)
+activate controller
+controller -> DichVu : 3. thongKe(tuNgay, denNgay)
+activate DichVu
+DichVu --> controller : baoCao
+deactivate DichVu
+controller --> view : baoCao
+deactivate controller
+else chọn phụ tùng
+view -> controller : 4. xemThongKePhuTung(tuNgay, denNgay)
+activate controller
+controller -> PhuTung : 5. thongKe(tuNgay, denNgay)
+activate PhuTung
+PhuTung --> controller : baoCao
+deactivate PhuTung
+controller --> view : baoCao
+deactivate controller
+end
+deactivate view
+actor -> view : 6. chonDoiTuong(maDoiTuong)
+activate view
+alt chọn dịch vụ
+view -> controller : 7. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+activate controller
+controller -> DichVu : 8. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+activate DichVu
+DichVu --> controller : dsPhatSinh
+deactivate DichVu
+controller --> view : dsPhatSinh
+deactivate controller
+else chọn phụ tùng
+view -> controller : 9. layPhatSinhPhuTung(maDoiTuong, tuNgay, denNgay)
+activate controller
+controller -> PhuTung : 10. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+activate PhuTung
+PhuTung --> controller : dsPhatSinh
+deactivate PhuTung
+controller --> view : dsPhatSinh
+deactivate controller
+end
+deactivate view
+actor -> view : 11. chonPhatSinh(ma)
+activate view
+view -> controller : 12. xemChiTiet(ma)
+activate controller
+controller -> PhieuSuaChua : 13. layChiTiet(ma)
+activate PhieuSuaChua
+PhieuSuaChua --> controller : chiTiet
+deactivate PhieuSuaChua
+controller --> view : chiTiet
+deactivate controller
+deactivate view
+@enduml

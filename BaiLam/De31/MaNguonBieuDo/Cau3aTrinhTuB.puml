@@ -1,0 +1,48 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Thống kê nhà cung cấp theo lượng nhập
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Quản lý" as actor
+boundary "form:FormNhaCungCapTheoLuongNhap" as view
+control "ctrl:NhaCungCapTheoLuongNhapController" as controller
+entity "nhaCungCap:NhaCungCap" as NhaCungCap
+entity "phieuNhap:PhieuNhap" as PhieuNhap
+actor -> view : 1. chonKhoangNgay(tuNgay, denNgay)
+activate view
+view -> controller : 2. xemThongKe(tuNgay, denNgay)
+activate controller
+opt từ ngày <= đến ngày
+controller -> NhaCungCap : 3. thongKe(tuNgay, denNgay)
+activate NhaCungCap
+NhaCungCap --> controller : baoCao
+deactivate NhaCungCap
+end
+controller --> view : baoCao
+deactivate controller
+deactivate view
+actor -> view : 4. chonDoiTuong(maDoiTuong)
+activate view
+view -> controller : 5. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+activate controller
+controller -> NhaCungCap : 6. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+activate NhaCungCap
+NhaCungCap --> controller : dsPhatSinh
+deactivate NhaCungCap
+controller --> view : dsPhatSinh
+deactivate controller
+deactivate view
+actor -> view : 7. chonPhatSinh(ma)
+activate view
+view -> controller : 8. xemChiTiet(ma)
+activate controller
+controller -> PhieuNhap : 9. layChiTiet(ma)
+activate PhieuNhap
+PhieuNhap --> controller : chiTiet
+deactivate PhieuNhap
+controller --> view : chiTiet
+deactivate controller
+deactivate view
+@enduml

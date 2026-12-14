@@ -1,0 +1,35 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormThanhToanNhaHang" as view
+control "ThanhToanNhaHangController" as controller
+entity DatBan
+entity HoaDon
+actor -> view : 1. nhapTenBanDat(tuKhoa)
+view -> controller : 2. timBanDat(tuKhoa)
+controller -> DatBan : 3. timTheoKhach(tuKhoa)
+DatBan --> controller : dsDatBan
+controller --> view : dsDatBan
+actor -> view : 4. chonDatBan(maDatBan)
+view -> controller : 5. layHoaDon(maDatBan)
+controller -> HoaDon : 6. layTheoDatBan(maDatBan)
+HoaDon --> controller : hoaDon
+controller -> HoaDon : 7. tinhTongTien()
+HoaDon --> controller : tongTien
+controller --> view : hoaDon
+actor -> view : 8. xacNhan()
+view -> controller : 9. thanhToan(hoaDon)
+controller -> HoaDon : 10. xacNhanThanhToan()
+note right: opt [hợp lệ và chưa thanh toán]
+HoaDon --> controller : daThanhToan
+controller --> view : thanhCong
+view -> controller : 11. inHoaDon(hoaDon)
+note right: opt [đã xác nhận]
+@enduml

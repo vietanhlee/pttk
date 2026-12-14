@@ -1,0 +1,101 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Nhập nguyên liệu từ nhà cung cấp
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormNhapTuNhaCungCap <<view>> {
+  - controller : NhapTuNhaCungCapController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + timNhaCungCap(tuKhoa : String) : void
+  + nhapDong(ma : String, soLuong : int) :\nvoid
+  + xacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class NhapTuNhaCungCapController <<controller>> {
+  --
+  + timNhaCungCap(tuKhoa : String) :\nList<NhaCungCap>
+  + themNhaCungCap(ncc : NhaCungCap) : boolean
+  + timNguyenLieu(tuKhoa : String) :\nList<NguyenLieu>
+  + themNguyenLieu(nguyenLieu : NguyenLieu) :\nboolean
+  + themDong(phieu : PhieuNhap, dong :\nChiTietPhieuNhap) : boolean
+  + xacNhanNhap(phieu : PhieuNhap) : boolean
+  + inPhieu(phieu : PhieuNhap) : void
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class NhaCungCap <<entity>> {
+  - maNhaCungCap : String
+  - tenNhaCungCap : String
+  - soDienThoai : String
+  - diaChi : String
+  --
+  + timTheoTen(tuKhoa : String) :\nList<NhaCungCap>
+  + them() : boolean
+}
+class NhanVien <<entity>> {
+  - maNhanVien : String
+  - hoTen : String
+  - vaiTro : String
+  --
+  + kiemTraQuyen(chucNang : String) : boolean
+}
+}
+together {
+class PhieuNhap <<entity>> {
+  - maPhieuNhap : String
+  - ngayNhap : LocalDateTime
+  - nhaCungCap : NhaCungCap
+  - nhanVien : NhanVien
+  - tongTien : BigDecimal
+  - dsChiTietPhieuNhap :\nList<ChiTietPhieuNhap>
+  --
+  + themDong(dong : ChiTietPhieuNhap) : void
+  + tinhTongTien() : BigDecimal
+  + luu() : boolean
+}
+}
+together {
+class NguyenLieu <<entity>> {
+  - maNguyenLieu : String
+  - tenNguyenLieu : String
+  - donViTinh : String
+  - soLuongTon : double
+  - donGiaNhap : BigDecimal
+  --
+  + timTheoTen(tuKhoa : String) :\nList<NguyenLieu>
+  + them() : boolean
+}
+class ChiTietPhieuNhap <<entity>> {
+  - maChiTiet : String
+  - phieuNhap : PhieuNhap
+  - nguyenLieu : NguyenLieu
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + kiemTraHopLe() : boolean
+}
+}
+NhaCungCap -[hidden]right- NhanVien
+NguyenLieu -[hidden]right- ChiTietPhieuNhap
+NhaCungCap -[hidden]down- PhieuNhap
+PhieuNhap -[hidden]down- NguyenLieu
+}
+NhaCungCap "1" -down- "0..*" PhieuNhap
+NhanVien "1" -down- "0..*" PhieuNhap
+PhieuNhap "1" *-down- "1..*" ChiTietPhieuNhap
+NguyenLieu "1" -right- "0..*" ChiTietPhieuNhap
+FormNhapTuNhaCungCap ..down.> NhapTuNhaCungCapController
+NhapTuNhaCungCapController ..down.> ChiTietPhieuNhap
+NhapTuNhaCungCapController ..down.> NguyenLieu
+NhapTuNhaCungCapController ..down.> NhaCungCap
+NhapTuNhaCungCapController ..down.> PhieuNhap
+FormNhapTuNhaCungCap -[hidden]down- NhapTuNhaCungCapController
+NhapTuNhaCungCapController -[hidden]down- NhaCungCap
+NhapTuNhaCungCapController -[hidden]down- NhanVien
+@enduml

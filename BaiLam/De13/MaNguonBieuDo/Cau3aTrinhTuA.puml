@@ -1,0 +1,31 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Thêm thông tin phim
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormThemDanhMuc" as view
+control "ctrl:ThemDanhMucController" as controller
+entity "phim:Phim" as Phim
+actor -> view : 1. nhapThongTin()
+activate view
+view -> controller : 2. them(doiTuong)
+activate controller
+controller -> Phim : 3. kiemTraHopLe()
+activate Phim
+Phim --> controller : hopLe
+deactivate Phim
+alt hopLe
+controller -> Phim : 4. them()
+activate Phim
+Phim --> controller : daLuu
+deactivate Phim
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

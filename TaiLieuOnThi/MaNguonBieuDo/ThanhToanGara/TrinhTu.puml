@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormThanhToanGara" as view
+control "ThanhToanGaraController" as controller
+entity KhachHang
+entity PhieuSuaChua
+actor -> view : 1. timKhach(tuKhoa)
+view -> controller : 2. timKhach(tuKhoa)
+controller -> KhachHang : 3. timTheoTen(tuKhoa)
+KhachHang --> controller : dsKhach
+controller --> view : dsKhach
+actor -> view : 4. chonKhach(maKhachHang)
+view -> controller : 5. layLanSua(maKhachHang)
+controller -> PhieuSuaChua : 6. layChuaThanhToan(maKhachHang)
+PhieuSuaChua --> controller : dsPhieu
+controller --> view : dsPhieu
+view -> controller : 7. layChiTiet(ma)
+controller -> PhieuSuaChua : 8. layChiTiet(ma)
+PhieuSuaChua --> controller : phieu
+controller --> view : phieu
+view -> controller : 9. boSungDichVu(phieu, dong)
+note right: opt [cần bổ sung dịch vụ]
+controller -> PhieuSuaChua : 10. themDichVu(dong)
+note right: opt [cần bổ sung dịch vụ]
+view -> controller : 11. boSungPhuTung(phieu, dong)
+note right: opt [cần bổ sung phụ tùng]
+controller -> PhieuSuaChua : 12. themPhuTung(dong)
+note right: opt [cần bổ sung phụ tùng]
+controller -> PhieuSuaChua : 13. tinhTongTien()
+PhieuSuaChua --> controller : tongTien
+actor -> view : 14. xacNhan()
+view -> controller : 15. thanhToan(phieu)
+controller -> PhieuSuaChua : 16. xacNhanThanhToan()
+note right: opt [hợp lệ và chưa thanh toán]
+PhieuSuaChua --> controller : daThanhToan
+controller --> view : thanhCong
+view -> controller : 17. inHoaDon(phieu)
+note right: opt [đã xác nhận]
+@enduml

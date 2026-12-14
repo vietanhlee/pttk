@@ -1,0 +1,25 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 1a. Ca sử dụng - GaraMan
+left to right direction
+actor "Khách hàng" as actor0
+actor "Nhân viên" as actor1
+rectangle "GaraMan" {
+usecase "Đặt lịch hẹn gara" as A
+usecase "Nhập ngày giờ và thông tin khách" as AI0
+usecase "Lưu lịch hẹn" as AI1
+usecase "Nhận xe vào sửa và phân công kỹ\nthuật" as B
+usecase "Tìm và chọn khách" as BI0
+usecase "Chọn dịch vụ/phụ tùng" as BI1
+usecase "Phân công và lưu tiếp nhận" as BI2
+usecase "Thêm khách hàng" as BE0
+}
+actor0 -- A
+A ..> "<<include>>" AI0
+A ..> "<<include>>" AI1
+actor1 -- B
+B ..> "<<include>>" BI0
+B ..> "<<include>>" BI1
+B ..> "<<include>>" BI2
+BE0 ..> "<<extend>>\n[chưa có khách hàng]" BI0
+@enduml

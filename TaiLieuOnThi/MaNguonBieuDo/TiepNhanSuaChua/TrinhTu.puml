@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormTiepNhanSuaChua" as view
+control "TiepNhanSuaChuaController" as controller
+entity KhachHang
+entity DichVu
+entity PhieuSuaChua
+entity PhuTung
+entity NhanVienKyThuat
+actor -> view : 1. timKhach(tuKhoa)
+view -> controller : 2. timKhach(tuKhoa)
+controller -> KhachHang : 3. timTheoTen(tuKhoa)
+KhachHang --> controller : dsKhach
+controller --> view : dsKhach
+view -> controller : 4. themKhach(khach)
+note right: opt [chưa có khách]
+controller -> KhachHang : 5. them()
+note right: opt [chưa có khách]
+KhachHang --> controller : daThem
+controller --> view : daThem
+loop [còn mục sử dụng]
+actor -> view : 6. chonMucSuDung()
+view -> controller : 7. timDichVu(tuKhoa)
+controller -> DichVu : 8. timTheoTen(tuKhoa)
+DichVu --> controller : dsDichVu
+controller --> view : dsDichVu
+view -> controller : 9. themDichVu(phieu, dong)
+note right: opt [chọn dịch vụ]
+controller -> PhieuSuaChua : 10. themDichVu(dong)
+note right: opt [chọn dịch vụ]
+view -> controller : 11. timPhuTung(tuKhoa)
+controller -> PhuTung : 12. timTheoTen(tuKhoa)
+PhuTung --> controller : dsPhuTung
+controller --> view : dsPhuTung
+view -> controller : 13. themPhuTung(phieu, dong)
+note right: opt [chọn phụ tùng]
+controller -> PhieuSuaChua : 14. themPhuTung(dong)
+note right: opt [chọn phụ tùng]
+end
+view -> controller : 15. layKyThuatVien()
+controller -> NhanVienKyThuat : 16. layDanhSach()
+NhanVienKyThuat --> controller : dsKyThuat
+controller --> view : dsKyThuat
+actor -> view : 17. chonKyThuatVaXacNhan()
+view -> controller : 18. tiepNhan(phieu)
+controller -> PhieuSuaChua : 19. luu()
+note right: opt [đủ dữ liệu tiếp nhận]
+PhieuSuaChua --> controller : daLuu
+controller --> view : thanhCong
+@enduml

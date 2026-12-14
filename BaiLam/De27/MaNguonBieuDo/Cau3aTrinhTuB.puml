@@ -1,0 +1,99 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Nhận xe vào sửa và phân công kỹ thuật
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormTiepNhanSuaChua" as view
+control "ctrl:TiepNhanSuaChuaController" as controller
+entity "khachHang:KhachHang" as KhachHang
+entity "dichVu:DichVu" as DichVu
+entity "phieuSuaChua:PhieuSuaChua" as PhieuSuaChua
+entity "phuTung:PhuTung" as PhuTung
+entity "nhanVienKyThuat:NhanVienKyThuat" as NhanVienKyThuat
+actor -> view : 1. timKhach(tuKhoa)
+activate view
+view -> controller : 2. timKhach(tuKhoa)
+activate controller
+controller -> KhachHang : 3. timTheoTen(tuKhoa)
+activate KhachHang
+KhachHang --> controller : dsKhach
+deactivate KhachHang
+controller --> view : dsKhach
+deactivate controller
+opt chưa có khách
+view -> controller : 4. themKhach(khach)
+activate controller
+alt thông tin thêm mới hợp lệ
+controller -> KhachHang : 5. them()
+activate KhachHang
+KhachHang --> controller : daThem
+deactivate KhachHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : daThem
+deactivate controller
+end
+deactivate view
+loop còn mục sử dụng
+actor -> view : 6. chonMucSuDung()
+activate view
+view -> controller : 7. timDichVu(tuKhoa)
+activate controller
+controller -> DichVu : 8. timTheoTen(tuKhoa)
+activate DichVu
+DichVu --> controller : dsDichVu
+deactivate DichVu
+controller --> view : dsDichVu
+deactivate controller
+opt chọn dịch vụ
+view -> controller : 9. themDichVu(phieu, dong)
+activate controller
+controller -> PhieuSuaChua : 10. themDichVu(dong)
+activate PhieuSuaChua
+deactivate PhieuSuaChua
+deactivate controller
+end
+view -> controller : 11. timPhuTung(tuKhoa)
+activate controller
+controller -> PhuTung : 12. timTheoTen(tuKhoa)
+activate PhuTung
+PhuTung --> controller : dsPhuTung
+deactivate PhuTung
+controller --> view : dsPhuTung
+deactivate controller
+opt chọn phụ tùng
+view -> controller : 13. themPhuTung(phieu, dong)
+activate controller
+controller -> PhieuSuaChua : 14. themPhuTung(dong)
+activate PhieuSuaChua
+deactivate PhieuSuaChua
+deactivate controller
+end
+view -> controller : 15. layKyThuatVien()
+activate controller
+controller -> NhanVienKyThuat : 16. layDanhSach()
+activate NhanVienKyThuat
+NhanVienKyThuat --> controller : dsKyThuat
+deactivate NhanVienKyThuat
+controller --> view : dsKyThuat
+deactivate controller
+deactivate view
+end
+actor -> view : 17. chonKyThuatVaXacNhan()
+activate view
+view -> controller : 18. tiepNhan(phieu)
+activate controller
+opt đủ dữ liệu tiếp nhận
+controller -> PhieuSuaChua : 19. luu()
+activate PhieuSuaChua
+PhieuSuaChua --> controller : daLuu
+deactivate PhieuSuaChua
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

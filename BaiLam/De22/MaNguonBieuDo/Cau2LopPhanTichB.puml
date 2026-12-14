@@ -1,0 +1,38 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Tạo menu combo
+top to bottom direction
+together {
+class Combo {
+  - maCombo
+  - tenCombo
+  - moTa
+  - dsThanhPhanCombo
+  --
+  + themThanhPhan()
+  + luu()
+}
+class MonAn {
+  - maMonAn
+  - tenMonAn
+  - theLoai
+  - donGia
+  - moTa
+  --
+  + timTheoTenHoacTheLoai()
+}
+}
+together {
+class ThanhPhanCombo {
+  - maThanhPhan
+  - combo
+  - monAn
+  --
+  + kiemTraTrungMon()
+}
+}
+Combo -[hidden]right- MonAn
+Combo -[hidden]down- ThanhPhanCombo
+Combo "1" *-down- "1..*" ThanhPhanCombo
+MonAn "1" -down- "0..*" ThanhPhanCombo
+@enduml

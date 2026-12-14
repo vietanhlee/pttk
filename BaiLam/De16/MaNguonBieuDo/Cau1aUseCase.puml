@@ -1,0 +1,23 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 1a. Ca sử dụng - CineMan
+left to right direction
+actor "Khách hàng" as actor0
+actor "Nhân viên" as actor1
+rectangle "CineMan" {
+usecase "Đăng ký thành viên" as A
+usecase "Nhập thông tin hồ sơ" as AI0
+usecase "Kiểm tra và lưu đăng ký" as AI1
+usecase "Thống kê phim theo doanh thu" as B
+usecase "Chọn khoảng thống kê" as BI0
+usecase "Tổng hợp doanh thu" as BI1
+usecase "Xem chi tiết phát sinh" as BI2
+}
+actor0 -- A
+A ..> "<<include>>" AI0
+A ..> "<<include>>" AI1
+actor1 -- B
+B ..> "<<include>>" BI0
+B ..> "<<include>>" BI1
+B ..> "<<include>>" BI2
+@enduml

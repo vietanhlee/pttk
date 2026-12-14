@@ -1,0 +1,22 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 5b. Triển khai J2EE - GaraMan
+left to right direction
+node "Máy khách" as Client <<device>> {
+ node "Trình duyệt" as Browser <<executionEnvironment>> {
+  artifact "Giao diện GaraMan" as UI
+ }
+}
+node "Máy chủ ứng dụng" as App <<device>> {
+ node "J2EE Server" as J2EE <<executionEnvironment>> {
+  artifact "GaraMan.war\nServlet/JSP; Controller; Model" as WAR
+ }
+}
+node "Máy chủ dữ liệu" as Data <<device>> {
+ node "DBMS" as DBMS <<executionEnvironment>> {
+  database "GaraManDB" as DB
+ }
+}
+Client -- App : HTTPS
+App -- Data : JDBC / SQL
+@enduml

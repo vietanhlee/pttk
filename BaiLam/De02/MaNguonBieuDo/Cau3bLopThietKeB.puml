@@ -1,0 +1,135 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Nhận trả tài liệu
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormNhanTraTaiLieu <<view>> {
+  - controller : NhanTraTaiLieuController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + quetThe(maThe : String) : void
+  + chonTaiLieuTra() : void
+  + xacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class NhanTraTaiLieuController <<controller>> {
+  --
+  + layDangMuon(maThe : String) :\nList<ChiTietMuon>
+  + kiemTraDongTra(dong : ChiTietTra) :\nboolean
+  + tinhPhat(dong : ChiTietTra) : BigDecimal
+  + nhanTra(phieu : PhieuTra) : boolean
+  + inPhieu(phieu : PhieuTra) : void
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class BanDoc <<entity>> {
+  - maBanDoc : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  --
+  + kiemTraHopLe() : boolean
+}
+class TheBanDoc <<entity>> {
+  - maThe : String
+  - ngayCap : LocalDate
+  - ngayHetHan : LocalDate
+  - trangThai : String
+  - banDoc : BanDoc
+  --
+  + kiemTraHieuLuc(ngay : LocalDate) : boolean
+}
+class NhanVien <<entity>> {
+  - maNhanVien : String
+  - hoTen : String
+  - vaiTro : String
+  --
+  + kiemTraQuyen(chucNang : String) : boolean
+}
+}
+together {
+class TaiLieu <<entity>> {
+  - maTaiLieu : String
+  - tenTaiLieu : String
+  - tacGia : String
+  - nhaXuatBan : String
+  - namXuatBan : int
+  - soLuongCon : int
+  --
+  + layChiTiet(ma : String) : TaiLieu
+}
+class ChiTietMuon <<entity>> {
+  - maChiTietMuon : String
+  - phieuMuon : PhieuMuon
+  - taiLieu : TaiLieu
+  - soLuong : int
+  - soLuongDaTra : int
+  --
+  + layDangMuon(maThe : String) :\nList<ChiTietMuon>
+}
+class PhieuMuon <<entity>> {
+  - maPhieuMuon : String
+  - ngayMuon : LocalDate
+  - hanTra : LocalDate
+  - theBanDoc : TheBanDoc
+  - nhanVien : NhanVien
+  - dsChiTietMuon : List<ChiTietMuon>
+  --
+  + layChiTiet(ma : String) : PhieuMuon
+}
+}
+together {
+class ChiTietTra <<entity>> {
+  - maChiTietTra : String
+  - phieuTra : PhieuTra
+  - chiTietMuon : ChiTietMuon
+  - soLuongTra : int
+  - tienPhat : BigDecimal
+  - lyDoPhat : String
+  --
+  + kiemTraSoLuongTra() : boolean
+  + tinhTienPhat() : BigDecimal
+}
+class PhieuTra <<entity>> {
+  - maPhieuTra : String
+  - ngayTra : LocalDate
+  - nhanVien : NhanVien
+  - theBanDoc : TheBanDoc
+  - tongPhat : BigDecimal
+  - dsChiTietTra : List<ChiTietTra>
+  --
+  + tinhTongPhat() : BigDecimal
+  + luu() : boolean
+}
+}
+BanDoc -[hidden]right- TheBanDoc
+TheBanDoc -[hidden]right- NhanVien
+TaiLieu -[hidden]right- ChiTietMuon
+ChiTietMuon -[hidden]right- PhieuMuon
+ChiTietTra -[hidden]right- PhieuTra
+BanDoc -[hidden]down- TaiLieu
+TaiLieu -[hidden]down- ChiTietTra
+}
+BanDoc "1" -right- "1" TheBanDoc
+TheBanDoc "1" -down- "0..*" PhieuMuon
+NhanVien "1" -down- "0..*" PhieuMuon
+PhieuMuon "1" *-left- "1..*" ChiTietMuon
+TaiLieu "1" -right- "0..*" ChiTietMuon
+TheBanDoc "1" -down- "0..*" PhieuTra
+NhanVien "1" -down- "0..*" PhieuTra
+PhieuTra "1" *-left- "1..*" ChiTietTra
+ChiTietMuon "1" -down- "0..*" ChiTietTra
+FormNhanTraTaiLieu ..down.> NhanTraTaiLieuController
+NhanTraTaiLieuController ..down.> ChiTietMuon
+NhanTraTaiLieuController ..down.> ChiTietTra
+NhanTraTaiLieuController ..down.> PhieuTra
+FormNhanTraTaiLieu -[hidden]down- NhanTraTaiLieuController
+NhanTraTaiLieuController -[hidden]down- BanDoc
+NhanTraTaiLieuController -[hidden]down- TheBanDoc
+NhanTraTaiLieuController -[hidden]down- NhanVien
+@enduml

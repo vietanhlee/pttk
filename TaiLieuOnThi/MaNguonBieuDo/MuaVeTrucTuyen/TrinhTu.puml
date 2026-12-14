@@ -1,0 +1,53 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Khách hàng" as actor
+boundary "FormMuaVeTrucTuyen" as view
+control "MuaVeTrucTuyenController" as controller
+entity Phim
+entity SuatChieu
+entity TheThanhVien
+entity Ve
+entity HoaDonVe
+actor -> view : 1. moMuaVe()
+view -> controller : 2. layPhim()
+controller -> Phim : 3. layDangChieu()
+Phim --> controller : dsPhim
+controller --> view : dsPhim
+actor -> view : 4. chonPhim(maPhim)
+view -> controller : 5. laySuatChieu(maPhim)
+controller -> SuatChieu : 6. layTheoPhim(maPhim)
+SuatChieu --> controller : dsSuat
+controller --> view : dsSuat
+actor -> view : 7. chonSuat(maSuat)
+view -> controller : 8. layGheTrong(suat)
+controller -> SuatChieu : 9. layGheTrong()
+SuatChieu --> controller : dsGhe
+controller --> view : dsGhe
+actor -> view : 10. chonGhe(maGhe)
+view -> controller : 11. kiemTraThe(the)
+note right: opt [có mã thẻ]
+controller -> TheThanhVien : 12. kiemTraHieuLuc()
+note right: opt [có mã thẻ]
+TheThanhVien --> controller : hopLe
+controller --> view : hopLe
+actor -> view : 13. xacNhanThanhToan()
+view -> controller : 14. muaVe(ve, hoaDon)
+controller -> Ve : 15. kiemTraGheConTrong()
+Ve --> controller : conTrong
+controller -> HoaDonVe : 16. luu()
+note right: opt [thanh toán hợp lệ và ghế còn trống]
+HoaDonVe --> controller : daLuu
+controller -> Ve : 17. luu()
+note right: opt [thanh toán hợp lệ và ghế còn trống]
+Ve --> controller : daLuuVe
+controller --> view : thanhCong
+view -> controller : 18. inVeVaHoaDon(ve, hoaDon)
+note right: opt [đã lưu]
+@enduml

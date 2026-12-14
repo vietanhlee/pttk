@@ -1,0 +1,87 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Thống kê món ăn theo doanh thu
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + kiemTraHopLe()
+}
+class Ban {
+  - maBan
+  - tenBan
+  - soCho
+  --
+  + timTrong()
+}
+}
+together {
+class DatBan {
+  - maDatBan
+  - thoiDiem
+  - trangThai
+  - khachHang
+  - ban
+  --
+  + kiemTraHopLe()
+}
+class HoaDon {
+  - maHoaDon
+  - ngayLap
+  - datBan
+  - tongTien
+  - trangThai
+  --
+  + layChiTiet()
+}
+}
+together {
+class PhieuGoiMon {
+  - maPhieuGoiMon
+  - ngayGoi
+  - datBan
+  - trangThai
+  - dsChiTietGoiMon
+  --
+  + themDong()
+}
+class MonAn {
+  - maMonAn
+  - tenMonAn
+  - theLoai
+  - donGia
+  - moTa
+  --
+  + thongKe()
+  + layPhatSinh()
+}
+}
+together {
+class ChiTietGoiMon {
+  - maChiTiet
+  - phieuGoiMon
+  - monAn
+  - soLuong
+  - donGia
+  --
+  + tinhThanhTien()
+}
+}
+KhachHang -[hidden]right- Ban
+DatBan -[hidden]right- HoaDon
+PhieuGoiMon -[hidden]right- MonAn
+KhachHang -[hidden]down- DatBan
+DatBan -[hidden]down- PhieuGoiMon
+PhieuGoiMon -[hidden]down- ChiTietGoiMon
+KhachHang "1" -down- "0..*" DatBan
+Ban "1" -down- "0..*" DatBan
+DatBan "1" -down- "0..*" PhieuGoiMon
+PhieuGoiMon "1" *-down- "1..*" ChiTietGoiMon
+MonAn "1" -down- "0..*" ChiTietGoiMon
+DatBan "1" -right- "0..1" HoaDon
+@enduml

@@ -1,0 +1,13 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+NhaCungCap [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>NhaCungCap</B></TD></TR><TR><TD ALIGN="LEFT">PK maNhaCungCap</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenNhaCungCap</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soDienThoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">diaChi</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+NhanVien [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>NhanVien</B></TD></TR><TR><TD ALIGN="LEFT">PK maNhanVien</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">hoTen</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">vaiTro</TD><TD>VARCHAR(100)</TD></TR></TABLE>>];
+PhieuNhap [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>PhieuNhap</B></TD></TR><TR><TD ALIGN="LEFT">PK maPhieuNhap</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">ngayNhap</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">FK maNhaCungCap</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maNhanVien</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tongTien</TD><TD>DECIMAL(18,2)</TD></TR></TABLE>>];
+ChiTietPhieuNhap [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>ChiTietPhieuNhap</B></TD></TR><TR><TD ALIGN="LEFT">PK maChiTiet</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maPhieuNhap</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maTaiLieu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">soLuong</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR></TABLE>>];
+TaiLieu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>TaiLieu</B></TD></TR><TR><TD ALIGN="LEFT">PK maTaiLieu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenTaiLieu</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">tacGia</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">nhaXuatBan</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">namXuatBan</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">soLuongCon</TD><TD>INT</TD></TR></TABLE>>];
+NhaCungCap -> PhieuNhap [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+NhanVien -> PhieuNhap [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+PhieuNhap -> ChiTietPhieuNhap [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowtee, taillabel="1", headlabel="1..*"];
+TaiLieu -> ChiTietPhieuNhap [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+}

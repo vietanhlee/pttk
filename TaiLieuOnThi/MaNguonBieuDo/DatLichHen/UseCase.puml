@@ -1,0 +1,19 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Khách hàng" as actor
+rectangle "Hệ thống" {
+usecase "Đặt lịch hẹn gara" as main
+usecase "Nhập ngày giờ và thông tin khách" as u0
+main ..> u0 : <<include>>
+usecase "Lưu lịch hẹn" as u1
+main ..> u1 : <<include>>
+}
+actor -- main
+@enduml

@@ -1,0 +1,34 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Tra cứu món ăn
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormTraCuuMonAn" as view
+control "ctrl:TraCuuMonAnController" as controller
+entity "monAn:MonAn" as MonAn
+actor -> view : 1. nhapTuKhoa(tuKhoa)
+activate view
+view -> controller : 2. timKiem(tuKhoa)
+activate controller
+controller -> MonAn : 3. timTheoTen(tuKhoa)
+activate MonAn
+MonAn --> controller : danhSach
+deactivate MonAn
+controller --> view : danhSach
+deactivate controller
+deactivate view
+actor -> view : 4. chonDoiTuong(ma)
+activate view
+view -> controller : 5. xemChiTiet(ma)
+activate controller
+controller -> MonAn : 6. layChiTiet(ma)
+activate MonAn
+MonAn --> controller : doiTuong
+deactivate MonAn
+controller --> view : doiTuong
+deactivate controller
+deactivate view
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Đặt hàng qua giỏ hàng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormDatHangQuaGio" as view
+control "ctrl:DatHangQuaGioController" as controller
+entity "matHang:MatHang" as MatHang
+entity "chiTietDonHang:ChiTietDonHang" as ChiTietDonHang
+entity "donHang:DonHang" as DonHang
+loop còn dòng muốn đặt
+actor -> view : 1. chonDong(tuKhoa, soLuong)
+activate view
+view -> controller : 2. timDanhMuc(tuKhoa)
+activate controller
+controller -> MatHang : 3. timTheoTen(tuKhoa)
+activate MatHang
+MatHang --> controller : danhSach
+deactivate MatHang
+controller --> view : danhSach
+deactivate controller
+view -> controller : 4. themDong(chungTu, dong)
+activate controller
+controller -> ChiTietDonHang : 5. kiemTraHopLe()
+activate ChiTietDonHang
+ChiTietDonHang --> controller : hopLe
+deactivate ChiTietDonHang
+alt dòng hợp lệ
+controller -> DonHang : 6. themDong(dong)
+activate DonHang
+deactivate DonHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : hopLe
+deactivate controller
+deactivate view
+end
+actor -> view : 7. xacNhan()
+activate view
+view -> controller : 8. dat(chungTu)
+activate controller
+alt danh sách hợp lệ
+controller -> DonHang : 9. luu()
+activate DonHang
+DonHang --> controller : daLuu
+deactivate DonHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

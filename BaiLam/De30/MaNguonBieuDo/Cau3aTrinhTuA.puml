@@ -1,0 +1,57 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Tra cứu dịch vụ/phụ tùng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormTraCuuDichVuPhuTung" as view
+control "ctrl:TraCuuDichVuPhuTungController" as controller
+entity "dichVu:DichVu" as DichVu
+entity "phuTung:PhuTung" as PhuTung
+actor -> view : 1. nhapDieuKien(loai, tuKhoa)
+activate view
+alt loai = DICH_VU
+view -> controller : 2. timDichVu(tuKhoa)
+activate controller
+controller -> DichVu : 3. timTheoTen(tuKhoa)
+activate DichVu
+DichVu --> controller : dsDichVu
+deactivate DichVu
+controller --> view : dsDichVu
+deactivate controller
+else loai = PHU_TUNG
+view -> controller : 4. timPhuTung(tuKhoa)
+activate controller
+controller -> PhuTung : 5. timTheoTen(tuKhoa)
+activate PhuTung
+PhuTung --> controller : dsPhuTung
+deactivate PhuTung
+controller --> view : dsPhuTung
+deactivate controller
+end
+deactivate view
+actor -> view : 6. chonKetQua(loai, ma)
+activate view
+alt loai = DICH_VU
+view -> controller : 7. xemDichVu(ma)
+activate controller
+controller -> DichVu : 8. layChiTiet(ma)
+activate DichVu
+DichVu --> controller : dichVu
+deactivate DichVu
+controller --> view : dichVu
+deactivate controller
+else loai = PHU_TUNG
+view -> controller : 9. xemPhuTung(ma)
+activate controller
+controller -> PhuTung : 10. layChiTiet(ma)
+activate PhuTung
+PhuTung --> controller : phuTung
+deactivate PhuTung
+controller --> view : phuTung
+deactivate controller
+end
+deactivate view
+@enduml

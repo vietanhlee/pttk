@@ -1,0 +1,138 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Nhận xe vào sửa và phân công kỹ thuật
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormTiepNhanSuaChua <<view>> {
+  - controller : TiepNhanSuaChuaController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + timKhach(tuKhoa : String) : void
+  + chonMucSuDung() : void
+  + chonKyThuatVaXacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class TiepNhanSuaChuaController <<controller>> {
+  --
+  + timKhach(tuKhoa : String) :\nList<KhachHang>
+  + themKhach(khach : KhachHang) : boolean
+  + timDichVu(tuKhoa : String) : List<DichVu>
+  + themDichVu(phieu : PhieuSuaChua, dong :\nChiTietDichVu) : void
+  + timPhuTung(tuKhoa : String) :\nList<PhuTung>
+  + themPhuTung(phieu : PhieuSuaChua, dong :\nChiTietPhuTung) : void
+  + layKyThuatVien() : List<NhanVienKyThuat>
+  + tiepNhan(phieu : PhieuSuaChua) : boolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + timTheoTen(tuKhoa : String) :\nList<KhachHang>
+  + them() : boolean
+}
+class Xe <<entity>> {
+  - bienSo : String
+  - hangXe : String
+  - khachHang : KhachHang
+  --
+  + kiemTraHopLe() : boolean
+}
+class NhanVienKyThuat <<entity>> {
+  - maNhanVienKyThuat : String
+  - hoTen : String
+  - soDienThoai : String
+  --
+  + layDanhSach() : List<NhanVienKyThuat>
+}
+}
+together {
+class DichVu <<entity>> {
+  - maDichVu : String
+  - tenDichVu : String
+  - moTa : String
+  - donGia : BigDecimal
+  --
+  + timTheoTen(tuKhoa : String) : List<DichVu>
+}
+class PhieuSuaChua <<entity>> {
+  - maPhieuSuaChua : String
+  - ngayNhan : LocalDateTime
+  - ngayThanhToan : LocalDateTime
+  - khachHang : KhachHang
+  - xe : Xe
+  - kyThuatVien : NhanVienKyThuat
+  - trangThai : String
+  - tongTien : BigDecimal
+  - dsChiTietDichVu : List<ChiTietDichVu>
+  - dsChiTietPhuTung : List<ChiTietPhuTung>
+  --
+  + themDichVu(dong : ChiTietDichVu) : void
+  + themPhuTung(dong : ChiTietPhuTung) : void
+  + luu() : boolean
+}
+class PhuTung <<entity>> {
+  - maPhuTung : String
+  - tenPhuTung : String
+  - donGia : BigDecimal
+  - soLuongTon : int
+  --
+  + timTheoTen(tuKhoa : String) :\nList<PhuTung>
+}
+}
+together {
+class ChiTietDichVu <<entity>> {
+  - maChiTiet : String
+  - phieuSuaChua : PhieuSuaChua
+  - dichVu : DichVu
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+class ChiTietPhuTung <<entity>> {
+  - maChiTiet : String
+  - phieuSuaChua : PhieuSuaChua
+  - phuTung : PhuTung
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+}
+KhachHang -[hidden]right- Xe
+Xe -[hidden]right- NhanVienKyThuat
+DichVu -[hidden]right- PhieuSuaChua
+PhieuSuaChua -[hidden]right- PhuTung
+ChiTietDichVu -[hidden]right- ChiTietPhuTung
+KhachHang -[hidden]down- DichVu
+DichVu -[hidden]down- ChiTietDichVu
+}
+KhachHang "1" -right- "0..*" Xe
+KhachHang "1" -down- "0..*" PhieuSuaChua
+Xe "1" -down- "0..*" PhieuSuaChua
+NhanVienKyThuat "1" -down- "0..*" PhieuSuaChua
+PhieuSuaChua "1" *-down- "0..*" ChiTietDichVu
+DichVu "1" -down- "0..*" ChiTietDichVu
+PhieuSuaChua "1" *-down- "0..*" ChiTietPhuTung
+PhuTung "1" -down- "0..*" ChiTietPhuTung
+FormTiepNhanSuaChua ..down.> TiepNhanSuaChuaController
+TiepNhanSuaChuaController ..down.> DichVu
+TiepNhanSuaChuaController ..down.> KhachHang
+TiepNhanSuaChuaController ..down.> NhanVienKyThuat
+TiepNhanSuaChuaController ..down.> PhieuSuaChua
+TiepNhanSuaChuaController ..down.> PhuTung
+FormTiepNhanSuaChua -[hidden]down- TiepNhanSuaChuaController
+TiepNhanSuaChuaController -[hidden]down- KhachHang
+TiepNhanSuaChuaController -[hidden]down- Xe
+TiepNhanSuaChuaController -[hidden]down- NhanVienKyThuat
+@enduml

@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormNhapTuNhaCungCap" as view
+control "NhapTuNhaCungCapController" as controller
+entity NhaCungCap
+entity TaiLieu
+entity ChiTietPhieuNhap
+entity PhieuNhap
+actor -> view : 1. timNhaCungCap(tuKhoa)
+view -> controller : 2. timNhaCungCap(tuKhoa)
+controller -> NhaCungCap : 3. timTheoTen(tuKhoa)
+NhaCungCap --> controller : dsNCC
+controller --> view : dsNCC
+view -> controller : 4. themNhaCungCap(ncc)
+note right: opt [chưa có nhà cung cấp]
+controller -> NhaCungCap : 5. them()
+note right: opt [chưa có nhà cung cấp]
+NhaCungCap --> controller : daThem
+controller --> view : daThem
+loop [còn tài liệu nhập]
+actor -> view : 6. nhapDong(ma, soLuong, donGia)
+view -> controller : 7. timTaiLieu(ma)
+controller -> TaiLieu : 8. timTheoMa(ma)
+TaiLieu --> controller : taiLieu
+controller --> view : taiLieu
+view -> controller : 9. themTaiLieu(taiLieu)
+note right: opt [chưa có tài liệu]
+controller -> TaiLieu : 10. them()
+note right: opt [chưa có tài liệu]
+TaiLieu --> controller : daThem
+controller --> view : daThem
+view -> controller : 11. themDong(phieu, dong)
+controller -> ChiTietPhieuNhap : 12. kiemTraHopLe()
+ChiTietPhieuNhap --> controller : hopLe
+controller -> PhieuNhap : 13. themDong(dong)
+note right: opt [dòng hợp lệ]
+end
+controller --> view : hopLe
+actor -> view : 14. xacNhan()
+view -> controller : 15. xacNhanNhap(phieu)
+controller -> PhieuNhap : 16. tinhTongTien()
+PhieuNhap --> controller : tongTien
+controller -> PhieuNhap : 17. luu()
+PhieuNhap --> controller : daLuu
+controller --> view : thanhCong
+view -> controller : 18. inPhieu(phieu)
+note right: opt [đã lưu]
+@enduml

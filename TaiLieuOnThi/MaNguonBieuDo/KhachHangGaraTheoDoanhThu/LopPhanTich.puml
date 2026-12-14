@@ -1,0 +1,98 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích - Thống kê khách hàng gara theo doanh thu
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + thongKe()
+  + layPhatSinh()
+}
+class Xe {
+  - bienSo
+  - hangXe
+  - khachHang
+  --
+  + kiemTraHopLe()
+}
+class NhanVienKyThuat {
+  - maNhanVienKyThuat
+  - hoTen
+  - soDienThoai
+  --
+  + layDanhSach()
+}
+}
+together {
+class DichVu {
+  - maDichVu
+  - tenDichVu
+  - moTa
+  - donGia
+  --
+  + kiemTraHopLe()
+}
+class PhieuSuaChua {
+  - maPhieuSuaChua
+  - ngayNhan
+  - ngayThanhToan
+  - khachHang
+  - xe
+  - kyThuatVien
+  - trangThai
+  - tongTien
+  - dsChiTietDichVu
+  - dsChiTietPhuTung
+  --
+  + layChiTiet()
+}
+class PhuTung {
+  - maPhuTung
+  - tenPhuTung
+  - donGia
+  - soLuongTon
+  --
+  + layChiTiet()
+}
+}
+together {
+class ChiTietDichVu {
+  - maChiTiet
+  - phieuSuaChua
+  - dichVu
+  - soLuong
+  - donGia
+  --
+  + tinhThanhTien()
+}
+class ChiTietPhuTung {
+  - maChiTiet
+  - phieuSuaChua
+  - phuTung
+  - soLuong
+  - donGia
+  --
+  + tinhThanhTien()
+}
+}
+KhachHang -[hidden]right- Xe
+Xe -[hidden]right- NhanVienKyThuat
+DichVu -[hidden]right- PhieuSuaChua
+PhieuSuaChua -[hidden]right- PhuTung
+ChiTietDichVu -[hidden]right- ChiTietPhuTung
+KhachHang -[hidden]down- DichVu
+DichVu -[hidden]down- ChiTietDichVu
+KhachHang "1" -right- "0..*" Xe
+KhachHang "1" -down- "0..*" PhieuSuaChua
+Xe "1" -down- "0..*" PhieuSuaChua
+NhanVienKyThuat "1" -down- "0..*" PhieuSuaChua
+PhieuSuaChua "1" *-down- "0..*" ChiTietDichVu
+DichVu "1" -down- "0..*" ChiTietDichVu
+PhieuSuaChua "1" *-down- "0..*" ChiTietPhuTung
+PhuTung "1" -down- "0..*" ChiTietPhuTung
+@enduml

@@ -1,0 +1,61 @@
+@startuml
+!include style.iuml
+
+actor "Sinh viên" as SVA
+boundary "frmLamBai : FormLamBai" as F
+control "ctlLamBai : LamBaiController" as C
+entity "sv : SinhVien" as SV
+entity "ca : CaThi" as CT
+entity "bt : BaiThi" as BT
+entity "tl : CauTraLoi" as TL
+
+activate SVA
+SVA -> F ++ : 1: đăng nhập vào hệ thống thi
+F -> C ++ : 2: layCaThi(sv)
+C -> SV ++ : 3: layCaThiDuocGan()
+SV -->> C -- : 4: return ca
+C -> CT ++ : 5: dangDienRa()
+CT -->> C -- : 6: return true
+C -->> F -- : 7: return ca
+F -> F : 8: hienThiThongTinCaThi(sv, ca)
+
+SVA -> F : 9: nhấn "Bắt đầu thi"
+F -> F : 10: xuLyBatDauThi()
+F -> C ++ : 11: batDauLamBai(sv, ca)
+C -> BT ++ : 12: batDau()
+BT -->> C -- : 13: return
+C -->> F -- : 14: return bt
+F -> F : 15: hienThiDeThi(bt, dsCauHoi)
+
+loop đến khi nộp bài hoặc hết giờ
+  SVA -> F : 16: chọn đáp án
+  F -> F : 17: xuLyChonDapAn(ch, da)
+  F -> C ++ : 18: luuDapAn(bt, ch, da)
+  C -> BT ++ : 19: luuDapAn(ch, da)
+  BT -> TL ++ : 20: capNhatDapAn(da)
+  TL -->> BT -- : 21: return
+  BT -->> C -- : 22: return
+  C -->> F -- : 23: return
+  F -> F : 24: capNhatKhungMini(ch)
+end
+
+alt Hết giờ
+  F -> F : 25a: demNguoc() về 0
+else Nộp bài sớm
+  SVA -> F : 25b: nhấn "Nộp bài" và xác nhận
+  F -> F : 26b: xuLyNopBai()
+end
+
+F -> C ++ : 27: nopBai(bt)
+C -> BT ++ : 28: nopBai()
+BT -->> C -- : 29: return
+C -> BT ++ : 30: chamDiem()
+loop với mỗi câu trả lời
+  BT -> TL ++ : 31: laCauDung()
+  TL -->> BT -- : 32: return kq
+end
+BT -->> C -- : 33: return diem
+C -->> F -- : 34: return bt
+F -> F : 35: hienThiKetQua(bt)
+deactivate F
+@enduml

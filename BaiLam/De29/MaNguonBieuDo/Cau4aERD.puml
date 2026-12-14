@@ -1,0 +1,84 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - GaraMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity KhachHang {
+  {field} * maKhachHang : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity LichHen {
+  {field} * maLichHen : VARCHAR(30) <<PK>>
+  {field} thoiDiem : TIMESTAMP
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+  {field} trangThai : VARCHAR(100)
+}
+entity Xe {
+  {field} * bienSo : VARCHAR(30) <<PK>>
+  {field} hangXe : VARCHAR(100)
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+}
+entity NhanVienKyThuat {
+  {field} * maNhanVienKyThuat : VARCHAR(30)\n<<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+}
+entity PhieuSuaChua {
+  {field} * maPhieuSuaChua : VARCHAR(30) <<PK>>
+  {field} ngayNhan : TIMESTAMP
+  {field} ngayThanhToan : TIMESTAMP
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+  {field} bienSo : VARCHAR(30) <<FK>>
+  {field} maNhanVienKyThuat : VARCHAR(30)\n<<FK>>
+  {field} trangThai : VARCHAR(100)
+  {field} tongTien : DECIMAL(18,2)
+}
+entity DichVu {
+  {field} * maDichVu : VARCHAR(30) <<PK>>
+  {field} tenDichVu : VARCHAR(100)
+  {field} moTa : VARCHAR(255)
+  {field} donGia : DECIMAL(18,2)
+}
+entity PhuTung {
+  {field} * maPhuTung : VARCHAR(30) <<PK>>
+  {field} tenPhuTung : VARCHAR(100)
+  {field} donGia : DECIMAL(18,2)
+  {field} soLuongTon : INT
+}
+entity ChiTietDichVu {
+  {field} * maChiTiet : VARCHAR(30) <<PK>>
+  {field} maPhieuSuaChua : VARCHAR(30) <<FK>>
+  {field} maDichVu : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} donGia : DECIMAL(18,2)
+}
+entity ChiTietPhuTung {
+  {field} * maChiTiet : VARCHAR(30) <<PK>>
+  {field} maPhieuSuaChua : VARCHAR(30) <<FK>>
+  {field} maPhuTung : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} donGia : DECIMAL(18,2)
+}
+KhachHang ||..o{ LichHen
+KhachHang ||..o{ Xe
+KhachHang ||..o{ PhieuSuaChua
+Xe ||..o{ PhieuSuaChua
+NhanVienKyThuat ||..o{ PhieuSuaChua
+PhieuSuaChua ||..o{ ChiTietDichVu
+DichVu ||..o{ ChiTietDichVu
+PhieuSuaChua ||..o{ ChiTietPhuTung
+PhuTung ||..o{ ChiTietPhuTung
+KhachHang -[hidden]right- Xe
+Xe -[hidden]right- NhanVienKyThuat
+DichVu -[hidden]right- PhieuSuaChua
+PhieuSuaChua -[hidden]right- PhuTung
+ChiTietDichVu -[hidden]right- ChiTietPhuTung
+KhachHang -[hidden]down- DichVu
+DichVu -[hidden]down- ChiTietDichVu
+ChiTietDichVu -[hidden]down- LichHen
+@enduml

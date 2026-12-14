@@ -1,0 +1,56 @@
+@startuml
+!include style.iuml
+
+actor "Sinh viên" as SVA
+boundary "FormLamBai" as F
+control "LamBaiController" as C
+entity "SinhVien" as SV
+entity "CaThi" as CT
+entity "BaiThi" as BT
+entity "CauTraLoi" as TL
+
+activate SVA
+SVA -> F ++ : 1: đăng nhập vào hệ thống thi
+F -> C ++ : 2: yêu cầu lấy ca thi được gán
+C -> SV ++ : 3: lấy ca thi được gán (layCaThiDuocGan)
+SV -->> C -- : 4: return
+C -> CT ++ : 5: kiểm tra ca đang diễn ra (dangDienRa)
+CT -->> C -- : 6: return
+C -->> F -- : 7: return
+F -->> SVA : 8: hiển thị thông tin sinh viên, ca thi và nút "Bắt đầu thi"
+
+SVA -> F : 9: nhấn "Bắt đầu thi"
+F -> C ++ : 10: yêu cầu bắt đầu làm bài
+C -> BT ++ : 11: bắt đầu làm bài (batDau)
+BT -->> C -- : 12: return
+C -->> F -- : 13: trả về đề thi
+F -->> SVA : 14: hiển thị đề thi và đồng hồ đếm ngược
+
+loop đến khi nộp bài hoặc hết giờ
+  SVA -> F : 15: chọn đáp án
+  F -> C ++ : 16: yêu cầu lưu đáp án
+  C -> BT ++ : 17: lưu đáp án (luuDapAn)
+  BT -> TL ++ : 18: tạo hoặc cập nhật câu trả lời (capNhatDapAn)
+  TL -->> BT -- : 19: return
+  BT -->> C -- : 20: return
+  C -->> F -- : 21: return
+  F -->> SVA : 22: cập nhật ô câu hỏi trong khung mini
+end
+
+alt Hết giờ
+  F -> C ++ : 23a: tự động gửi yêu cầu nộp bài
+else Nộp bài sớm
+  SVA -> F : 23b: nhấn "Nộp bài" và xác nhận
+  F -> C : 24b: yêu cầu nộp bài
+end
+C -> BT ++ : 25: nộp bài (nopBai)
+BT -> BT : 26: chấm điểm (chamDiem)
+loop với mỗi câu trả lời
+  BT -> TL ++ : 27: kiểm tra câu đúng (laCauDung)
+  TL -->> BT -- : 28: return
+end
+BT -->> C -- : 29: return
+C -->> F -- : 30: trả về kết quả
+F -->> SVA : 31: hiển thị điểm hoặc thông báo đã nộp theo cài đặt của giảng viên
+deactivate F
+@enduml

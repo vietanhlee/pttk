@@ -1,0 +1,7 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+KhachHang [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>KhachHang</B></TD></TR><TR><TD ALIGN="LEFT">PK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">hoTen</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soDienThoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">email</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">diaChi</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+LichHen [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>LichHen</B></TD></TR><TR><TD ALIGN="LEFT">PK maLichHen</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">thoiDiem</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">FK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">trangThai</TD><TD>VARCHAR(100)</TD></TR></TABLE>>];
+KhachHang -> LichHen [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+}

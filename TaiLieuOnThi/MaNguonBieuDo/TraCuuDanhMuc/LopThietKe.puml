@@ -1,0 +1,43 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Tra cứu tài liệu
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormTraCuuTaiLieu <<view>> {
+  - controller : TraCuuTaiLieuController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapTuKhoa(tuKhoa : String) : void
+  + chonDoiTuong(ma : String) : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class TraCuuTaiLieuController <<controller>> {
+  --
+  + timKiem(tuKhoa : String) : List<TaiLieu>
+  + xemChiTiet(ma : String) : TaiLieu
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class TaiLieu <<entity>> {
+  - maTaiLieu : String
+  - tenTaiLieu : String
+  - tacGia : String
+  - nhaXuatBan : String
+  - namXuatBan : int
+  - soLuongCon : int
+  --
+  + timTheoTen(tuKhoa : String) :\nList<TaiLieu>
+  + layChiTiet(ma : String) : TaiLieu
+}
+}
+}
+FormTraCuuTaiLieu ..down.> TraCuuTaiLieuController
+TraCuuTaiLieuController ..down.> TaiLieu
+FormTraCuuTaiLieu -[hidden]down- TraCuuTaiLieuController
+TraCuuTaiLieuController -[hidden]down- TaiLieu
+@enduml

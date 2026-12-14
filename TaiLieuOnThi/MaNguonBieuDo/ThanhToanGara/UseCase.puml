@@ -1,0 +1,23 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+rectangle "Hệ thống" {
+usecase "Thanh toán tại gara" as main
+usecase "Tìm khách và lần sửa" as u0
+main ..> u0 : <<include>>
+usecase "Xem chi tiết tiền sửa" as u1
+main ..> u1 : <<include>>
+usecase "Xác nhận và in hóa đơn" as u2
+main ..> u2 : <<include>>
+usecase "Bổ sung dịch vụ/phụ tùng" as e0
+e0 ..> u1 : <<extend>>\n[còn khoản thực tế chưa được ghi nhận]
+}
+actor -- main
+@enduml

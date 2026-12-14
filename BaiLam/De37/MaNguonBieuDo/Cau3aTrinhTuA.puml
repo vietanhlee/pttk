@@ -1,0 +1,42 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Theo dõi hóa đơn/đơn đang đặt
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormTheoDoiHoaDon" as view
+control "ctrl:TheoDoiHoaDonController" as controller
+entity "donHang:DonHang" as DonHang
+actor -> view : 1. moTheoDoi()
+activate view
+view -> controller : 2. layDonCuaKhach(maKhachHang)
+activate controller
+controller -> DonHang : 3. layDangDat(maKhachHang)
+activate DonHang
+DonHang --> controller : dsDon
+deactivate DonHang
+controller --> view : dsDon
+deactivate controller
+deactivate view
+actor -> view : 4. chonDon(maDonHang)
+activate view
+view -> controller : 5. xemDon(maDonHang, maKhachHang)
+activate controller
+controller -> DonHang : 6. kiemTraThuocKhach(maKhachHang)
+activate DonHang
+DonHang --> controller : hopLe
+deactivate DonHang
+alt hopLe
+controller -> DonHang : 7. layChiTiet(ma)
+activate DonHang
+DonHang --> controller : don
+deactivate DonHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : don
+deactivate controller
+deactivate view
+@enduml

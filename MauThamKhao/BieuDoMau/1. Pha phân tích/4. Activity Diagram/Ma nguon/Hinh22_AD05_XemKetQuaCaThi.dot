@@ -1,0 +1,66 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=2.0, ranksep=0.22, dpi=200, pad=0.2, bgcolor=white];
+node [fontname="Arial", fontsize=13, color="#3C7FB1", penwidth=1];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+
+st [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=main];
+a1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn chức năng \"Xem kết quả ca thi\"", margin="0.15,0.04", group=main];
+a2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra quyền truy cập", margin="0.15,0.04", group=main];
+d1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Lấy ca thi đã kết thúc được phân công", margin="0.15,0.04", group=main];
+x1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Lấy mọi ca thi đã kết thúc", margin="0.15,0.04"];
+m1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+d2 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo \"Không có ca thi đã kết thúc\"", margin="0.15,0.04"];
+e2 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a4 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị danh sách ca thi đã kết thúc", margin="0.15,0.04", group=main];
+a5 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Tìm kiếm, lọc ca thi", margin="0.15,0.04", group=main];
+a6 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn ca thi", margin="0.15,0.04", group=main];
+a7 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra trạng thái và quyền truy cập ca thi", margin="0.15,0.04", group=main];
+d3 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo không có quyền truy cập ca thi", margin="0.15,0.04"];
+e3 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a8 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Lấy danh sách bài thi của ca thi", margin="0.15,0.04", group=main];
+d4 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a9 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Tính điểm trung bình, cao nhất, thấp nhất", margin="0.15,0.04", group=main];
+x4 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị \"Chưa có dữ liệu\" cho chỉ số điểm", margin="0.15,0.04"];
+m2 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a10 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị danh sách kết quả và chỉ số điểm", margin="0.15,0.04", group=main];
+d5 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a11 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Sắp xếp danh sách theo điểm", margin="0.15,0.04", group=main];
+m3 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+en [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true, group=main];
+st -> a1 [];
+a1 -> a2 [];
+a2 -> d1 [];
+d1 -> a3 [taillabel="[giảng viên]", labelangle=-74.1, labeldistance=4.37, minlen=2];
+d1 -> x1 [taillabel="[quản trị viên]", labelangle=9.3, labeldistance=5.57];
+a3 -> m1 [];
+x1 -> m1 [];
+m1 -> d2 [];
+d2 -> x2 [taillabel="[không có ca thi]", labelangle=8.4, labeldistance=6.17];
+x2 -> e2 [];
+d2 -> a4 [taillabel="[có ca thi]", labelangle=-72.9, labeldistance=4.08, minlen=2];
+a4 -> a5 [];
+a5 -> a6 [];
+a6 -> a7 [];
+a7 -> d3 [];
+d3 -> x3 [taillabel="[không có quyền]", labelangle=8.8, labeldistance=5.87];
+x3 -> e3 [];
+d3 -> a8 [taillabel="[hợp lệ]", labelangle=-68.2, labeldistance=3.23, minlen=2];
+a8 -> d4 [];
+d4 -> a9 [taillabel="[có bài thi hợp lệ]", labelangle=-79.2, labeldistance=6.41, minlen=2];
+d4 -> x4 [taillabel="[else]", labelangle=17.8, labeldistance=2.94];
+a9 -> m2 [];
+x4 -> m2 [];
+m2 -> a10 [];
+a10 -> d5 [];
+d5 -> a11 [taillabel="[chọn sắp xếp]", labelangle=-76.0, labeldistance=4.95, minlen=2];
+d5 -> m3 [constraint=false, taillabel="[else]", labelangle=17.8, labeldistance=2.94];
+a11 -> m3 [];
+m3 -> en [];
+{rank=same; d1; x1;}
+{rank=same; d2; x2;}
+{rank=same; d3; x3;}
+{rank=same; d4; x4;}
+}

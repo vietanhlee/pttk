@@ -1,0 +1,72 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Nhận trả tài liệu
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên thư viện" as actor
+boundary "form:FormNhanTraTaiLieu" as view
+control "ctrl:NhanTraTaiLieuController" as controller
+entity "chiTietMuon:ChiTietMuon" as ChiTietMuon
+entity "chiTietTra:ChiTietTra" as ChiTietTra
+entity "phieuTra:PhieuTra" as PhieuTra
+actor -> view : 1. quetThe(maThe)
+activate view
+view -> controller : 2. layDangMuon(maThe)
+activate controller
+controller -> ChiTietMuon : 3. layDangMuon(maThe)
+activate ChiTietMuon
+ChiTietMuon --> controller : dsMuon
+deactivate ChiTietMuon
+controller --> view : dsMuon
+deactivate controller
+deactivate view
+loop còn tài liệu đem trả
+actor -> view : 4. chonTaiLieuTra()
+activate view
+view -> controller : 5. kiemTraDongTra(dong)
+activate controller
+controller -> ChiTietTra : 6. kiemTraSoLuongTra()
+activate ChiTietTra
+ChiTietTra --> controller : hopLe
+deactivate ChiTietTra
+controller --> view : hopLe
+deactivate controller
+opt hỏng hoặc chậm
+view -> controller : 7. tinhPhat(dong)
+activate controller
+controller -> ChiTietTra : 8. tinhTienPhat()
+activate ChiTietTra
+ChiTietTra --> controller : tienPhat
+deactivate ChiTietTra
+controller --> view : tienPhat
+deactivate controller
+end
+deactivate view
+end
+actor -> view : 9. xacNhan()
+activate view
+view -> controller : 10. nhanTra(phieu)
+activate controller
+controller -> PhieuTra : 11. tinhTongPhat()
+activate PhieuTra
+PhieuTra --> controller : tongPhat
+deactivate PhieuTra
+alt các dòng trả hợp lệ
+controller -> PhieuTra : 12. luu()
+activate PhieuTra
+PhieuTra --> controller : daLuu
+deactivate PhieuTra
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã lưu
+view -> controller : 13. inPhieu(phieu)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

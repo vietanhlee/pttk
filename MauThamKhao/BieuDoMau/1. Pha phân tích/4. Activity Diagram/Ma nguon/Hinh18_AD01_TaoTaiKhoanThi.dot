@@ -1,0 +1,75 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=2.0, ranksep=0.22, dpi=200, pad=0.2, bgcolor=white];
+node [fontname="Arial", fontsize=13, color="#3C7FB1", penwidth=1];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+
+st [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=main];
+a1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn chức năng \"Cấp tài khoản thi\"", margin="0.15,0.04", group=main];
+a2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra quyền truy cập", margin="0.15,0.04", group=main];
+a3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị màn hình cấp tài khoản", margin="0.15,0.04", group=main];
+m1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+a4 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Chọn tệp danh sách và nhấn \"Tải lên\"", margin="0.15,0.04", group=main];
+a5 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra định dạng tệp", margin="0.15,0.04", group=main];
+d1 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x1 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo định dạng tệp không hợp lệ", margin="0.15,0.04"];
+a6 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Đọc tệp, kiểm tra cấu trúc tệp", margin="0.15,0.04", group=main];
+d2 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x2 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Thông báo cấu trúc tệp không hợp lệ", margin="0.15,0.04"];
+e2 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a7 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Kiểm tra từng bản ghi", margin="0.15,0.04", group=main];
+a8 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị bảng xem trước kết quả kiểm tra", margin="0.15,0.04", group=main];
+d3 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x3 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Vô hiệu hóa nút xác nhận", margin="0.15,0.04"];
+e3 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+d4 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x4 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Quay về màn hình cấp tài khoản", margin="0.15,0.04"];
+e4 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a9 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Khởi tạo tài khoản cho các bản ghi hợp lệ", margin="0.15,0.04", group=main];
+f1 [shape=box, style=filled, fillcolor=black, color=black, label="", width=3.2, height=0.07, fixedsize=true, group=main];
+a10 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Lưu tài khoản mới vào CSDL", margin="0.15,0.04"];
+a11 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Ghi nhật ký thao tác", margin="0.15,0.04"];
+j1 [shape=box, style=filled, fillcolor=black, color=black, label="", width=3.2, height=0.07, fixedsize=true, group=main];
+d5 [shape=diamond, style=filled, fillcolor="#7ACFF5", label="", width=0.32, height=0.32, fixedsize=true, group=main];
+x5 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hoàn tác giao dịch, thông báo lỗi", margin="0.15,0.04"];
+e5 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+a12 [shape=box, style="rounded,filled", fillcolor="#7ACFF5", label="Hiển thị báo cáo kết quả cấp tài khoản", margin="0.15,0.04", group=main];
+en [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true, group=main];
+st -> a1 [];
+a1 -> a2 [];
+a2 -> a3 [];
+a3 -> m1 [];
+m1 -> a4 [];
+a4 -> a5 [];
+a5 -> d1 [];
+d1 -> x1 [taillabel="[không hợp lệ]", labelangle=9.8, labeldistance=5.28];
+x1 -> m1 [];
+d1 -> a6 [taillabel="[hợp lệ]", labelangle=-68.2, labeldistance=3.23, minlen=2];
+a6 -> d2 [];
+d2 -> x2 [taillabel="[thiếu cột]", labelangle=11.8, labeldistance=4.39];
+x2 -> e2 [];
+d2 -> a7 [taillabel="[đủ cột]", labelangle=-68.2, labeldistance=3.23, minlen=2];
+a7 -> a8 [];
+a8 -> d3 [];
+d3 -> x3 [taillabel="[không có bản\nghi hợp lệ]", labelangle=18.1, labeldistance=5.15];
+x3 -> e3 [];
+d3 -> d4 [taillabel="[có bản ghi hợp lệ]", labelangle=-79.2, labeldistance=6.41, minlen=2];
+d4 -> x4 [taillabel="[nhấn \"Hủy\"]", labelangle=9.8, labeldistance=5.28];
+x4 -> e4 [];
+d4 -> a9 [taillabel="[xác nhận]", labelangle=-71.6, labeldistance=3.79, minlen=2];
+a9 -> f1 [];
+f1 -> a10 [];
+f1 -> a11 [];
+a10 -> j1 [];
+a11 -> j1 [];
+j1 -> d5 [];
+d5 -> x5 [taillabel="[lỗi ghi CSDL]", labelangle=9.8, labeldistance=5.28];
+x5 -> e5 [];
+d5 -> a12 [taillabel="[thành công]", labelangle=-74.1, labeldistance=4.37, minlen=2];
+a12 -> en [];
+{rank=same; d1; x1;}
+{rank=same; d2; x2;}
+{rank=same; d3; x3;}
+{rank=same; d4; x4;}
+{rank=same; d5; x5;}
+{rank=same; a10; a11;}
+}

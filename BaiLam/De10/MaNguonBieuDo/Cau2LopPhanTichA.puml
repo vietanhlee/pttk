@@ -1,0 +1,17 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Đăng ký thành viên
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + kiemTraHopLe()
+  + them()
+}
+}
+@enduml

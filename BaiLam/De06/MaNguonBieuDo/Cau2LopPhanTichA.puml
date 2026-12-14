@@ -1,0 +1,27 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Đăng ký thẻ bạn đọc
+top to bottom direction
+together {
+class BanDoc {
+  - maBanDoc
+  - hoTen
+  - soDienThoai
+  - email
+  --
+  + kiemTraHopLe()
+  + them()
+}
+class TheBanDoc {
+  - maThe
+  - ngayCap
+  - ngayHetHan
+  - trangThai
+  - banDoc
+  --
+  + them()
+}
+}
+BanDoc -[hidden]right- TheBanDoc
+BanDoc "1" -right- "1" TheBanDoc
+@enduml

@@ -1,0 +1,118 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Thanh toán tại nhà hàng
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormThanhToanNhaHang <<view>> {
+  - controller : ThanhToanNhaHangController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapTenBanDat(tuKhoa : String) : void
+  + chonDatBan(maDatBan : String) : void
+  + xacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class ThanhToanNhaHangController <<controller>> {
+  --
+  + timBanDat(tuKhoa : String) : List<DatBan>
+  + layHoaDon(maDatBan : String) : HoaDon
+  + thanhToan(hoaDon : HoaDon) : boolean
+  + inHoaDon(hoaDon : HoaDon) : void
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + kiemTraHopLe() : boolean
+}
+class Ban <<entity>> {
+  - maBan : String
+  - tenBan : String
+  - soCho : int
+  --
+  + timTrong(thoiDiem : LocalDateTime) :\nList<Ban>
+}
+}
+together {
+class DatBan <<entity>> {
+  - maDatBan : String
+  - thoiDiem : LocalDateTime
+  - trangThai : String
+  - khachHang : KhachHang
+  - ban : Ban
+  --
+  + timTheoKhach(tuKhoa : String) :\nList<DatBan>
+}
+class HoaDon <<entity>> {
+  - maHoaDon : String
+  - ngayLap : LocalDateTime
+  - datBan : DatBan
+  - tongTien : BigDecimal
+  - trangThai : String
+  --
+  + layTheoDatBan(maDatBan : String) : HoaDon
+  + tinhTongTien() : BigDecimal
+  + xacNhanThanhToan() : boolean
+}
+}
+together {
+class PhieuGoiMon <<entity>> {
+  - maPhieuGoiMon : String
+  - ngayGoi : LocalDateTime
+  - datBan : DatBan
+  - trangThai : String
+  - dsChiTietGoiMon : List<ChiTietGoiMon>
+  --
+  + themDong(dong : ChiTietGoiMon) : void
+}
+class MonAn <<entity>> {
+  - maMonAn : String
+  - tenMonAn : String
+  - theLoai : String
+  - donGia : BigDecimal
+  - moTa : String
+  --
+  + kiemTraHopLe() : boolean
+}
+}
+together {
+class ChiTietGoiMon <<entity>> {
+  - maChiTiet : String
+  - phieuGoiMon : PhieuGoiMon
+  - monAn : MonAn
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+}
+KhachHang -[hidden]right- Ban
+DatBan -[hidden]right- HoaDon
+PhieuGoiMon -[hidden]right- MonAn
+KhachHang -[hidden]down- DatBan
+DatBan -[hidden]down- PhieuGoiMon
+PhieuGoiMon -[hidden]down- ChiTietGoiMon
+}
+KhachHang "1" -down- "0..*" DatBan
+Ban "1" -down- "0..*" DatBan
+DatBan "1" -down- "0..*" PhieuGoiMon
+PhieuGoiMon "1" *-down- "1..*" ChiTietGoiMon
+MonAn "1" -down- "0..*" ChiTietGoiMon
+DatBan "1" -right- "0..1" HoaDon
+FormThanhToanNhaHang ..down.> ThanhToanNhaHangController
+ThanhToanNhaHangController ..down.> DatBan
+ThanhToanNhaHangController ..down.> HoaDon
+FormThanhToanNhaHang -[hidden]down- ThanhToanNhaHangController
+ThanhToanNhaHangController -[hidden]down- KhachHang
+ThanhToanNhaHangController -[hidden]down- Ban
+@enduml

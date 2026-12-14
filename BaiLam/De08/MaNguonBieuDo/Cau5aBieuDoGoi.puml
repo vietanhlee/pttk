@@ -1,0 +1,21 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 5a. Gói các lớp - QLST
+skinparam packageStyle folder
+package "view" as Pview {
+class FormSuaDanhMuc
+class FormDatHangQuaGio
+}
+package "controller" as Pcontroller {
+class SuaDanhMucController
+class DatHangQuaGioController
+}
+package "entity" as Pentity {
+class MatHang
+class KhachHang
+class DonHang
+class ChiTietDonHang
+}
+Pview ..down.> Pcontroller
+Pcontroller ..down.> Pentity
+@enduml

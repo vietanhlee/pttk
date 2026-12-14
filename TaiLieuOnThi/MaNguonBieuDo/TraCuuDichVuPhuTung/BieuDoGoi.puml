@@ -1,0 +1,22 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+package view {
+class FormTraCuuDichVuPhuTung
+}
+package controller {
+class TraCuuDichVuPhuTungController
+}
+package entity {
+class DichVu
+class PhuTung
+}
+view ..> controller
+controller ..> entity
+@enduml

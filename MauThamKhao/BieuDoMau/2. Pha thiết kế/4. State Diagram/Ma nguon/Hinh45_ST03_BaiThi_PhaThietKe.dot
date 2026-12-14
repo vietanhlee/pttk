@@ -1,0 +1,18 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=1.0, ranksep=0.9, dpi=200, pad=0.25, bgcolor=white, compound=true, forcelabels=true];
+node [fontname="Arial", fontsize=13];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+i0 [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=m];
+cl [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;CHUA_LAM&nbsp;&nbsp;</TD></TR></TABLE>>];
+dl [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;DANG_LAM&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / thoiGianBatDau = thời điểm hiện tại&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;luuDapAn(ch, da) / CauTraLoi.capNhatDapAn(da)&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;batDau() / khôi phục dsCauTraLoi&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+dn [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;DA_NOP&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / thoiGianNop = thời điểm hiện tại&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / diem = chamDiem()&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+f1 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true];
+f2 [shape=doublecircle, style=filled, fillcolor=black, color=black, label="", width=0.16, fixedsize=true, group=m];
+i0 -> cl [taillabel="khoiTao(ca, sv)", labelangle=-75.8, labeldistance=5.70];
+cl -> dl [taillabel="batDau() [ca.dangDienRa()]", labelangle=-75.1, labeldistance=9.30];
+cl -> f1 [taillabel="[ca.daKetThuc()]", labelangle=22.8, labeldistance=5.68];
+{rank=same; cl; f1;}
+dl -> dn [taillabel="nopBai() [xác nhận nộp]", labelangle=-73.4, labeldistance=8.40];
+dl -> dn [taillabel="nopBai() [thoiGianConLai = 0]", labelangle=76.4, labeldistance=10.22];
+dn -> f2;
+}

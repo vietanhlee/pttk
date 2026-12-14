@@ -1,0 +1,40 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Đăng ký thành viên
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormDangKyThanhVien <<view>> {
+  - controller : DangKyThanhVienController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapHoSo() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class DangKyThanhVienController <<controller>> {
+  --
+  + dangKy(hoSo : KhachHang) : boolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + kiemTraHopLe() : boolean
+  + them() : boolean
+}
+}
+}
+FormDangKyThanhVien ..down.> DangKyThanhVienController
+DangKyThanhVienController ..down.> KhachHang
+FormDangKyThanhVien -[hidden]down- DangKyThanhVienController
+DangKyThanhVienController -[hidden]down- KhachHang
+@enduml

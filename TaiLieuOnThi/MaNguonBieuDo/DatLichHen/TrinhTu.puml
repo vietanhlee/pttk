@@ -1,0 +1,23 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Khách hàng" as actor
+boundary "FormDatLichHen" as view
+control "DatLichHenController" as controller
+entity LichHen
+actor -> view : 1. chonNgayGio(thoiDiem)
+actor -> view : 2. nhapThongTinVaXacNhan()
+view -> controller : 3. dat(yeuCau)
+controller -> LichHen : 4. kiemTraHopLe()
+LichHen --> controller : hopLe
+controller -> LichHen : 5. luu()
+note right: opt [hợp lệ]
+LichHen --> controller : daLuu
+controller --> view : thanhCong
+@enduml

@@ -1,0 +1,57 @@
+@startuml
+!include style.iuml
+
+actor "Giảng viên" as GVA
+boundary "FormTaoCaThi" as F
+control "CaThiController" as C
+entity "DeThi" as DT
+entity "Lop" as L
+entity "CaThi" as CT
+entity "SinhVien" as SV
+entity "BaiThi" as BT
+
+activate GVA
+GVA -> F ++ : 1: chọn chức năng "Tạo ca thi"
+F -> C ++ : 2: yêu cầu lấy danh sách đề thi
+C -> DT ++ : 3: lấy đề thi có thể sử dụng (coTheSuDung)
+DT -->> C -- : 4: return
+C -->> F -- : 5: return
+F -->> GVA : 6: hiển thị biểu mẫu tạo ca thi
+
+GVA -> F : 7: nhập tên ca thi, chọn đề thi, ngày giờ bắt đầu, thời gian làm bài
+F -> C ++ : 8: yêu cầu tính giờ kết thúc
+C -> CT ++ : 9: tính giờ kết thúc (tinhThoiGianKetThuc)
+CT -->> C -- : 10: return
+C -->> F -- : 11: return
+F -->> GVA : 12: hiển thị giờ kết thúc
+
+GVA -> F : 13: chọn lớp
+F -> C ++ : 14: yêu cầu lấy sinh viên của lớp
+C -> L ++ : 15: lấy danh sách sinh viên (laySinhVien)
+L -->> C -- : 16: return
+C -->> F -- : 17: return
+F -->> GVA : 18: hiển thị danh sách sinh viên kèm ô tích chọn
+
+GVA -> F : 19: tích chọn sinh viên và nhấn "Tạo ca thi"
+F -> C ++ : 20: yêu cầu tạo ca thi
+C -> CT ++ : 21: kiểm tra thời gian (kiemTraThoiGian)
+CT -->> C -- : 22: return
+
+alt Thông tin hợp lệ
+  loop với mỗi sinh viên được chọn
+    C -> CT ++ : 23a: gán sinh viên vào ca (themSinhVien)
+    CT -> SV ++ : 24a: kiểm tra đã có trong ca (daCoTrongCa)
+    SV -->> CT -- : 25a: return
+    CT -> BT ++ : 26a: tạo bài thi (khoiTao)
+    BT -->> CT -- : 27a: return
+    CT -->> C -- : 28a: return
+  end
+  C -->> F : 29a: trả về kết quả tạo thành công
+  F -->> GVA : 30a: thông báo "Tạo ca thi thành công"
+else Thời gian không hợp lệ hoặc chưa chọn sinh viên
+  C -->> F : 23b: trả về lỗi
+  F -->> GVA : 24b: hiển thị thông báo lỗi tương ứng
+end
+deactivate C
+deactivate F
+@enduml

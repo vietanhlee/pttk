@@ -1,0 +1,59 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Thanh toán tại nhà hàng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormThanhToanNhaHang" as view
+control "ctrl:ThanhToanNhaHangController" as controller
+entity "datBan:DatBan" as DatBan
+entity "hoaDon:HoaDon" as HoaDon
+actor -> view : 1. nhapTenBanDat(tuKhoa)
+activate view
+view -> controller : 2. timBanDat(tuKhoa)
+activate controller
+controller -> DatBan : 3. timTheoKhach(tuKhoa)
+activate DatBan
+DatBan --> controller : dsDatBan
+deactivate DatBan
+controller --> view : dsDatBan
+deactivate controller
+deactivate view
+actor -> view : 4. chonDatBan(maDatBan)
+activate view
+view -> controller : 5. layHoaDon(maDatBan)
+activate controller
+controller -> HoaDon : 6. layTheoDatBan(maDatBan)
+activate HoaDon
+HoaDon --> controller : hoaDon
+deactivate HoaDon
+controller -> HoaDon : 7. tinhTongTien()
+activate HoaDon
+HoaDon --> controller : tongTien
+deactivate HoaDon
+controller --> view : hoaDon
+deactivate controller
+deactivate view
+actor -> view : 8. xacNhan()
+activate view
+view -> controller : 9. thanhToan(hoaDon)
+activate controller
+alt hợp lệ và chưa thanh toán
+controller -> HoaDon : 10. xacNhanThanhToan()
+activate HoaDon
+HoaDon --> controller : daThanhToan
+deactivate HoaDon
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã xác nhận
+view -> controller : 11. inHoaDon(hoaDon)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

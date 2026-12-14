@@ -1,0 +1,21 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 1a. Ca sử dụng - RestMan
+left to right direction
+actor "Khách hàng" as actor0
+actor "Nhân viên" as actor1
+rectangle "RestMan" {
+usecase "Tra cứu món ăn" as A
+usecase "Tìm món ăn" as AI0
+usecase "Xem chi tiết món ăn" as AI1
+usecase "Tạo menu combo" as B
+usecase "Tìm và chọn món" as BI0
+usecase "Lưu cấu hình combo" as BI1
+}
+actor0 -- A
+A ..> "<<include>>" AI0
+A ..> "<<include>>" AI1
+actor1 -- B
+B ..> "<<include>>" BI0
+B ..> "<<include>>" BI1
+@enduml

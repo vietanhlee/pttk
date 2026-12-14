@@ -1,0 +1,55 @@
+@startuml
+!include style.iuml
+
+actor "Quản trị viên" as QTV
+boundary "frmCapTaiKhoan : FormCapTaiKhoan" as F
+control "ctlCapTaiKhoan : CapTaiKhoanController" as C
+entity "tk : TaiKhoan" as TK
+entity "sv : SinhVien" as SV
+entity "lop : Lop" as L
+entity "nk : NhatKyCapTaiKhoan" as NK
+
+activate QTV
+QTV -> F ++ : 1: chọn "Cấp tài khoản thi"
+F -> C ++ : 2: kiemTraQuyen(tk)
+C -> TK ++ : 3: kiemTraVaiTro(QUAN_TRI_VIEN)
+TK -->> C -- : 4: return true
+C -->> F -- : 5: return true
+F -> F : 6: hienThiFormCapTaiKhoan()
+
+QTV -> F : 7: chọn tệp và nhấn "Tải lên"
+F -> F : 8: xuLyTaiLen()
+F -> C ++ : 9: kiemTraTep(tenTep)
+C -->> F -- : 10: return true
+F -> C ++ : 11: docDanhSach(tenTep)
+C -->> F -- : 12: return dsBanGhi
+loop với mỗi sv trong dsBanGhi
+  F -> C ++ : 13: kiemTraBanGhi(sv)
+  C -> SV ++ : 14: kiemTraHopLe()
+  SV -->> C -- : 15: return kq
+  C -> C : 16: tra mã lớp và tài khoản trong CSDL
+  C -->> F -- : 17: return trangThai
+end
+F -> F : 18: hienThiXemTruoc(dsBanGhi, dsKetQua)
+
+alt Quản trị viên xác nhận
+  QTV -> F : 19a: nhấn "Xác nhận cấp tài khoản"
+  F -> F : 20a: xuLyXacNhan()
+  F -> C ++ : 21a: capTaiKhoan(dsHopLe, tk, tenTep)
+  loop với mỗi sv trong dsHopLe
+    C -> TK ++ : 22a: khoiTaoMatKhauMacDinh(maSinhVien)
+    TK -->> C -- : 23a: return
+    C -> L ++ : 24a: themSinhVien(sv)
+    L -->> C -- : 25a: return
+  end
+  C -> NK ++ : 26a: tongHopKetQua(soThanhCong, soBoQua, soLoi)
+  NK -->> C -- : 27a: return
+  C -> C : 28a: lưu dữ liệu trong một giao dịch
+  C -->> F -- : 29a: return nk
+  F -> F : 30a: hienThiBaoCao(nk)
+else Quản trị viên hủy
+  QTV -> F : 19b: nhấn "Hủy"
+  F -> F : 20b: xuLyHuy()
+end
+deactivate F
+@enduml

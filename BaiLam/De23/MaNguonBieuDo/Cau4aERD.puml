@@ -1,0 +1,66 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - RestMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity MonAn {
+  {field} * maMonAn : VARCHAR(30) <<PK>>
+  {field} tenMonAn : VARCHAR(100)
+  {field} theLoai : VARCHAR(100)
+  {field} donGia : DECIMAL(18,2)
+  {field} moTa : VARCHAR(255)
+}
+entity KhachHang {
+  {field} * maKhachHang : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity Ban {
+  {field} * maBan : VARCHAR(30) <<PK>>
+  {field} tenBan : VARCHAR(100)
+  {field} soCho : INT
+}
+entity DatBan {
+  {field} * maDatBan : VARCHAR(30) <<PK>>
+  {field} thoiDiem : TIMESTAMP
+  {field} trangThai : VARCHAR(100)
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+  {field} maBan : VARCHAR(30) <<FK>>
+}
+entity PhieuGoiMon {
+  {field} * maPhieuGoiMon : VARCHAR(30) <<PK>>
+  {field} ngayGoi : TIMESTAMP
+  {field} maDatBan : VARCHAR(30) <<FK>>
+  {field} trangThai : VARCHAR(100)
+}
+entity ChiTietGoiMon {
+  {field} * maChiTiet : VARCHAR(30) <<PK>>
+  {field} maPhieuGoiMon : VARCHAR(30) <<FK>>
+  {field} maMonAn : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} donGia : DECIMAL(18,2)
+}
+entity HoaDon {
+  {field} * maHoaDon : VARCHAR(30) <<PK>>
+  {field} ngayLap : TIMESTAMP
+  {field} maDatBan : VARCHAR(30) <<FK>>
+  {field} tongTien : DECIMAL(18,2)
+  {field} trangThai : VARCHAR(100)
+}
+KhachHang ||..o{ DatBan
+Ban ||..o{ DatBan
+DatBan ||..o{ PhieuGoiMon
+PhieuGoiMon ||..|{ ChiTietGoiMon
+MonAn ||..o{ ChiTietGoiMon
+DatBan ||..o| HoaDon
+KhachHang -[hidden]right- Ban
+DatBan -[hidden]right- HoaDon
+PhieuGoiMon -[hidden]right- MonAn
+KhachHang -[hidden]down- DatBan
+DatBan -[hidden]down- PhieuGoiMon
+PhieuGoiMon -[hidden]down- ChiTietGoiMon
+@enduml

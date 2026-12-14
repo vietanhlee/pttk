@@ -1,0 +1,42 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - ShopMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity MatHang {
+  {field} * maMatHang : VARCHAR(30) <<PK>>
+  {field} tenMatHang : VARCHAR(100)
+  {field} moTa : VARCHAR(255)
+  {field} donGia : DECIMAL(18,2)
+  {field} soLuongTon : INT
+}
+entity KhachHang {
+  {field} * maKhachHang : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity DonHang {
+  {field} * maDonHang : VARCHAR(30) <<PK>>
+  {field} ngayDat : TIMESTAMP
+  {field} trangThai : VARCHAR(100)
+  {field} tongTien : DECIMAL(18,2)
+  {field} maKhachHang : VARCHAR(30) <<FK>>
+}
+entity ChiTietDonHang {
+  {field} * maChiTiet : VARCHAR(30) <<PK>>
+  {field} maDonHang : VARCHAR(30) <<FK>>
+  {field} maMatHang : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} donGia : DECIMAL(18,2)
+}
+KhachHang ||..o{ DonHang
+DonHang ||..|{ ChiTietDonHang
+MatHang ||..o{ ChiTietDonHang
+ChiTietDonHang -[hidden]right- MatHang
+KhachHang -[hidden]down- DonHang
+DonHang -[hidden]down- ChiTietDonHang
+@enduml

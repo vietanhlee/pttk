@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormLapLichChieu" as view
+control "LapLichChieuController" as controller
+entity PhongChieu
+entity Phim
+entity SuatChieu
+actor -> view : 1. chonKhoangGio()
+view -> controller : 2. timPhongRanh(batDau, ketThuc)
+controller -> PhongChieu : 3. timPhongRanh(batDau, ketThuc)
+PhongChieu --> controller : dsPhong
+controller --> view : dsPhong
+view -> controller : 4. layPhim()
+controller -> Phim : 5. layDangChieu()
+Phim --> controller : dsPhim
+controller --> view : dsPhim
+view -> controller : 6. themPhim(phim)
+note right: opt [chưa có phim]
+controller -> Phim : 7. them()
+note right: opt [chưa có phim]
+Phim --> controller : daThem
+controller --> view : daThem
+actor -> view : 8. xacNhanLich()
+view -> controller : 9. lapLich(suat)
+controller -> SuatChieu : 10. kiemTraKhongTrung()
+SuatChieu --> controller : khongTrung
+controller -> SuatChieu : 11. luu()
+note right: opt [không trùng lịch]
+SuatChieu --> controller : daLuu
+controller --> view : thanhCong
+@enduml

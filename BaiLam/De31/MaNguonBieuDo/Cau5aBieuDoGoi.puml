@@ -1,0 +1,29 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 5a. Gói các lớp - GaraMan
+skinparam packageStyle folder
+package "view" as Pview {
+class FormDatLichHen
+class FormNhaCungCapTheoLuongNhap
+}
+package "controller" as Pcontroller {
+class DatLichHenController
+class NhaCungCapTheoLuongNhapController
+}
+package "entity" as Pentity {
+class KhachHang
+class LichHen
+class NhaCungCap
+class NhanVien
+class PhieuNhap
+class ChiTietPhieuNhap
+class PhuTung
+}
+package "dto" as Pdto {
+class DongThongKe
+}
+Pview ..down.> Pcontroller
+Pcontroller ..down.> Pentity
+Pcontroller ..down.> Pdto
+Pentity ..right.> Pdto
+@enduml

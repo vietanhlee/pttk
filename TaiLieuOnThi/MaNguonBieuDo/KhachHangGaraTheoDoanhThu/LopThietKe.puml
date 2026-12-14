@@ -1,0 +1,139 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế - Thống kê khách hàng gara theo doanh thu
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormKhachHangGaraTheoDoanhThu <<view>> {
+  - controller :\nKhachHangGaraTheoDoanhThuController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + chonKhoangNgay(tuNgay : LocalDate, denNgay\n: LocalDate) : void
+  + chonDoiTuong(maDoiTuong : String) : void
+  + chonPhatSinh(ma : String) : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class KhachHangGaraTheoDoanhThuController <<controller>> {
+  --
+  + xemThongKe(tuNgay : LocalDate, denNgay :\nLocalDate) : List<DongThongKe>
+  + layPhatSinh(maDoiTuong : String, tuNgay :\nLocalDate, denNgay : LocalDate) :\nList<PhieuSuaChua>
+  + xemChiTiet(ma : String) : PhieuSuaChua
+}
+}
+package "Tầng thực thể (Entity) và dữ liệu trả về (DTO)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + thongKe(tuNgay : LocalDate, denNgay :\nLocalDate) : List<DongThongKe>
+  + layPhatSinh(maDoiTuong : String, tuNgay :\nLocalDate, denNgay : LocalDate) :\nList<PhieuSuaChua>
+}
+class Xe <<entity>> {
+  - bienSo : String
+  - hangXe : String
+  - khachHang : KhachHang
+  --
+  + kiemTraHopLe() : boolean
+}
+class NhanVienKyThuat <<entity>> {
+  - maNhanVienKyThuat : String
+  - hoTen : String
+  - soDienThoai : String
+  --
+  + layDanhSach() : List<NhanVienKyThuat>
+}
+class DongThongKe <<dto>> {
+  - maDoiTuong : String
+  - tenDoiTuong : String
+  - giaTri : BigDecimal
+  --
+  + layGiaTri() : BigDecimal
+}
+}
+together {
+class DichVu <<entity>> {
+  - maDichVu : String
+  - tenDichVu : String
+  - moTa : String
+  - donGia : BigDecimal
+  --
+  + kiemTraHopLe() : boolean
+}
+class PhieuSuaChua <<entity>> {
+  - maPhieuSuaChua : String
+  - ngayNhan : LocalDateTime
+  - ngayThanhToan : LocalDateTime
+  - khachHang : KhachHang
+  - xe : Xe
+  - kyThuatVien : NhanVienKyThuat
+  - trangThai : String
+  - tongTien : BigDecimal
+  - dsChiTietDichVu : List<ChiTietDichVu>
+  - dsChiTietPhuTung : List<ChiTietPhuTung>
+  --
+  + layChiTiet(ma : String) : PhieuSuaChua
+}
+class PhuTung <<entity>> {
+  - maPhuTung : String
+  - tenPhuTung : String
+  - donGia : BigDecimal
+  - soLuongTon : int
+  --
+  + layChiTiet(ma : String) : PhuTung
+}
+}
+together {
+class ChiTietDichVu <<entity>> {
+  - maChiTiet : String
+  - phieuSuaChua : PhieuSuaChua
+  - dichVu : DichVu
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+class ChiTietPhuTung <<entity>> {
+  - maChiTiet : String
+  - phieuSuaChua : PhieuSuaChua
+  - phuTung : PhuTung
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+}
+KhachHang -[hidden]right- Xe
+Xe -[hidden]right- NhanVienKyThuat
+NhanVienKyThuat -[hidden]right- DongThongKe
+DichVu -[hidden]right- PhieuSuaChua
+PhieuSuaChua -[hidden]right- PhuTung
+ChiTietDichVu -[hidden]right- ChiTietPhuTung
+KhachHang -[hidden]down- DichVu
+DichVu -[hidden]down- ChiTietDichVu
+}
+KhachHang "1" -right- "0..*" Xe
+KhachHang "1" -down- "0..*" PhieuSuaChua
+Xe "1" -down- "0..*" PhieuSuaChua
+NhanVienKyThuat "1" -down- "0..*" PhieuSuaChua
+PhieuSuaChua "1" *-down- "0..*" ChiTietDichVu
+DichVu "1" -down- "0..*" ChiTietDichVu
+PhieuSuaChua "1" *-down- "0..*" ChiTietPhuTung
+PhuTung "1" -down- "0..*" ChiTietPhuTung
+FormKhachHangGaraTheoDoanhThu ..down.> KhachHangGaraTheoDoanhThuController
+KhachHangGaraTheoDoanhThuController ..down.> KhachHang
+KhachHangGaraTheoDoanhThuController ..down.> PhieuSuaChua
+FormKhachHangGaraTheoDoanhThu -[hidden]down- KhachHangGaraTheoDoanhThuController
+KhachHangGaraTheoDoanhThuController -[hidden]down- KhachHang
+KhachHangGaraTheoDoanhThuController -[hidden]down- Xe
+KhachHangGaraTheoDoanhThuController -[hidden]down- NhanVienKyThuat
+KhachHangGaraTheoDoanhThuController -[hidden]down- DongThongKe
+KhachHangGaraTheoDoanhThuController ..down.> DongThongKe
+KhachHang ..right.> DongThongKe
+@enduml

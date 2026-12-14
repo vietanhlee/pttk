@@ -1,0 +1,31 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Đăng ký thành viên
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormDangKyThanhVien" as view
+control "ctrl:DangKyThanhVienController" as controller
+entity "khachHang:KhachHang" as KhachHang
+actor -> view : 1. nhapHoSo()
+activate view
+view -> controller : 2. dangKy(hoSo)
+activate controller
+controller -> KhachHang : 3. kiemTraHopLe()
+activate KhachHang
+KhachHang --> controller : hopLe
+deactivate KhachHang
+alt hopLe
+controller -> KhachHang : 4. them()
+activate KhachHang
+KhachHang --> controller : daLuu
+deactivate KhachHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

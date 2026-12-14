@@ -1,0 +1,56 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - ShopMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity KhachHang {
+  {field} * maKhachHang : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} email : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity NhaCungCap {
+  {field} * maNhaCungCap : VARCHAR(30) <<PK>>
+  {field} tenNhaCungCap : VARCHAR(100)
+  {field} soDienThoai : VARCHAR(100)
+  {field} diaChi : VARCHAR(255)
+}
+entity NhanVien {
+  {field} * maNhanVien : VARCHAR(30) <<PK>>
+  {field} hoTen : VARCHAR(100)
+  {field} vaiTro : VARCHAR(100)
+}
+entity PhieuNhap {
+  {field} * maPhieuNhap : VARCHAR(30) <<PK>>
+  {field} ngayNhap : TIMESTAMP
+  {field} maNhaCungCap : VARCHAR(30) <<FK>>
+  {field} maNhanVien : VARCHAR(30) <<FK>>
+  {field} tongTien : DECIMAL(18,2)
+}
+entity ChiTietPhieuNhap {
+  {field} * maChiTiet : VARCHAR(30) <<PK>>
+  {field} maPhieuNhap : VARCHAR(30) <<FK>>
+  {field} maMatHang : VARCHAR(30) <<FK>>
+  {field} soLuong : INT
+  {field} donGia : DECIMAL(18,2)
+}
+entity MatHang {
+  {field} * maMatHang : VARCHAR(30) <<PK>>
+  {field} tenMatHang : VARCHAR(100)
+  {field} moTa : VARCHAR(255)
+  {field} donGia : DECIMAL(18,2)
+  {field} soLuongTon : INT
+}
+NhaCungCap ||..o{ PhieuNhap
+NhanVien ||..o{ PhieuNhap
+PhieuNhap ||..|{ ChiTietPhieuNhap
+MatHang ||..o{ ChiTietPhieuNhap
+NhaCungCap -[hidden]right- NhanVien
+MatHang -[hidden]right- ChiTietPhieuNhap
+NhaCungCap -[hidden]down- PhieuNhap
+PhieuNhap -[hidden]down- MatHang
+MatHang -[hidden]down- KhachHang
+@enduml

@@ -1,0 +1,20 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+Phim [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>Phim</B></TD></TR><TR><TD ALIGN="LEFT">PK maPhim</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenPhim</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">theLoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">thoiLuong</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">moTa</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+PhongChieu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>PhongChieu</B></TD></TR><TR><TD ALIGN="LEFT">PK maPhong</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenPhong</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soCho</TD><TD>INT</TD></TR></TABLE>>];
+Ghe [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>Ghe</B></TD></TR><TR><TD ALIGN="LEFT">PK maGhe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">hang</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soGhe</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">FK maPhong</TD><TD>VARCHAR(30)</TD></TR></TABLE>>];
+SuatChieu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>SuatChieu</B></TD></TR><TR><TD ALIGN="LEFT">PK maSuatChieu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">batDau</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">ketThuc</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">FK maPhim</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maPhong</TD><TD>VARCHAR(30)</TD></TR></TABLE>>];
+KhachHang [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>KhachHang</B></TD></TR><TR><TD ALIGN="LEFT">PK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">hoTen</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soDienThoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">email</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">diaChi</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+TheThanhVien [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>TheThanhVien</B></TD></TR><TR><TD ALIGN="LEFT">PK maThe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">trangThai</TD><TD>VARCHAR(100)</TD></TR></TABLE>>];
+HoaDonVe [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>HoaDonVe</B></TD></TR><TR><TD ALIGN="LEFT">PK maHoaDonVe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">ngayLap</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">tongTien</TD><TD>DECIMAL(18,2)</TD></TR><TR><TD ALIGN="LEFT">FK maKhachHang</TD><TD>VARCHAR(30)</TD></TR></TABLE>>];
+Ve [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>Ve</B></TD></TR><TR><TD ALIGN="LEFT">PK maVe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maSuatChieu</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maGhe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maHoaDonVe</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">giaVe</TD><TD>DECIMAL(18,2)</TD></TR></TABLE>>];
+Phim -> SuatChieu [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+PhongChieu -> SuatChieu [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+PhongChieu -> Ghe [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowtee, taillabel="1", headlabel="1..*"];
+SuatChieu -> Ve [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+Ghe -> Ve [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+HoaDonVe -> Ve [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowtee, taillabel="1", headlabel="1..*"];
+KhachHang -> HoaDonVe [style=dashed, dir=both, arrowtail=teeodot, arrowhead=crowodot, taillabel="0..1", headlabel="0..*"];
+KhachHang -> TheThanhVien [style=dashed, dir=both, arrowtail=teetee, arrowhead=teeodot, taillabel="1", headlabel="0..1"];
+}

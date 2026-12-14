@@ -1,0 +1,109 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Đặt món theo bàn đã đặt
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormDatMonTheoBan <<view>> {
+  - controller : DatMonTheoBanController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + timBanDat(tuKhoa : String) : void
+  + chonDatBan(maDatBan : String) : void
+  + chonDong(tuKhoa : String, soLuong : int) :\nvoid
+  + xacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class DatMonTheoBanController <<controller>> {
+  --
+  + timBanDat(tuKhoa : String) : List<DatBan>
+  + timDanhMuc(tuKhoa : String) : List<MonAn>
+  + themDong(chungTu : PhieuGoiMon, dong :\nChiTietGoiMon) : boolean
+  + dat(chungTu : PhieuGoiMon) : boolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + kiemTraHopLe() : boolean
+}
+class Ban <<entity>> {
+  - maBan : String
+  - tenBan : String
+  - soCho : int
+  --
+  + timTrong(thoiDiem : LocalDateTime) :\nList<Ban>
+}
+}
+together {
+class DatBan <<entity>> {
+  - maDatBan : String
+  - thoiDiem : LocalDateTime
+  - trangThai : String
+  - khachHang : KhachHang
+  - ban : Ban
+  --
+  + timTheoKhach(tuKhoa : String) :\nList<DatBan>
+}
+}
+together {
+class PhieuGoiMon <<entity>> {
+  - maPhieuGoiMon : String
+  - ngayGoi : LocalDateTime
+  - datBan : DatBan
+  - trangThai : String
+  - dsChiTietGoiMon : List<ChiTietGoiMon>
+  --
+  + themDong(dong : ChiTietGoiMon) : void
+  + luu() : boolean
+}
+class MonAn <<entity>> {
+  - maMonAn : String
+  - tenMonAn : String
+  - theLoai : String
+  - donGia : BigDecimal
+  - moTa : String
+  --
+  + timTheoTenHoacTheLoai(tuKhoa : String) :\nList<MonAn>
+}
+}
+together {
+class ChiTietGoiMon <<entity>> {
+  - maChiTiet : String
+  - phieuGoiMon : PhieuGoiMon
+  - monAn : MonAn
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + kiemTraHopLe() : boolean
+}
+}
+KhachHang -[hidden]right- Ban
+PhieuGoiMon -[hidden]right- MonAn
+KhachHang -[hidden]down- DatBan
+DatBan -[hidden]down- PhieuGoiMon
+PhieuGoiMon -[hidden]down- ChiTietGoiMon
+}
+KhachHang "1" -down- "0..*" DatBan
+Ban "1" -down- "0..*" DatBan
+DatBan "1" -down- "0..*" PhieuGoiMon
+PhieuGoiMon "1" *-down- "1..*" ChiTietGoiMon
+MonAn "1" -down- "0..*" ChiTietGoiMon
+FormDatMonTheoBan ..down.> DatMonTheoBanController
+DatMonTheoBanController ..down.> ChiTietGoiMon
+DatMonTheoBanController ..down.> DatBan
+DatMonTheoBanController ..down.> MonAn
+DatMonTheoBanController ..down.> PhieuGoiMon
+FormDatMonTheoBan -[hidden]down- DatMonTheoBanController
+DatMonTheoBanController -[hidden]down- KhachHang
+DatMonTheoBanController -[hidden]down- Ban
+@enduml

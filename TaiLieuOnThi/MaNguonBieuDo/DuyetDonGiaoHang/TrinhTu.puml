@@ -1,0 +1,37 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormDuyetDonGiaoHang" as view
+control "DuyetDonGiaoHangController" as controller
+entity DonHang
+entity NhanVienGiaoHang
+actor -> view : 1. moDuyetDon()
+view -> controller : 2. layDonChuaXuat()
+controller -> DonHang : 3. layChuaXuat()
+DonHang --> controller : dsDon
+controller --> view : dsDon
+actor -> view : 4. chonDon(ma)
+view -> controller : 5. layNguoiGiao()
+controller -> NhanVienGiaoHang : 6. layDanhSach()
+NhanVienGiaoHang --> controller : dsNguoiGiao
+controller --> view : dsNguoiGiao
+actor -> view : 7. xacNhanXuat()
+view -> controller : 8. duyetDon(don, nguoiGiao)
+controller -> DonHang : 9. phanCong(nhanVien)
+note right: opt [đơn chưa xuất, người giao hợp lệ]
+controller -> DonHang : 10. capNhatTrangThai(trangThai)
+note right: opt [đơn chưa xuất, người giao hợp lệ]
+controller -> DonHang : 11. luu()
+note right: opt [đơn chưa xuất, người giao hợp lệ]
+DonHang --> controller : daLuu
+controller --> view : thanhCong
+view -> controller : 12. inHoaDon(don)
+note right: opt [đã lưu]
+@enduml

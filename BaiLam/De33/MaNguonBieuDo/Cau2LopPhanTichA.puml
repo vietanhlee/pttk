@@ -1,0 +1,17 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Thêm thông tin mặt hàng
+top to bottom direction
+together {
+class MatHang {
+  - maMatHang
+  - tenMatHang
+  - moTa
+  - donGia
+  - soLuongTon
+  --
+  + kiemTraHopLe()
+  + them()
+}
+}
+@enduml

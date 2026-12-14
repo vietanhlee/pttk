@@ -1,0 +1,12 @@
+digraph G {
+graph [rankdir=TB, splines=ortho, nodesep=1.0, ranksep=0.9, dpi=200, pad=0.25, bgcolor=white, compound=true, forcelabels=true];
+node [fontname="Arial", fontsize=13];
+edge [arrowhead=vee, arrowsize=0.8, color=black, fontname="Arial", fontsize=12, penwidth=1];
+i0 [shape=circle, style=filled, fillcolor=black, color=black, label="", width=0.25, fixedsize=true, group=m];
+cb [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;CHUA_BAT_DAU&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / tinhThoiGianKetThuc()&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+dr [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;DANG_DIEN_RA&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / dangDienRa() = true&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;exit / nopBai() các BaiThi ở DANG_LAM&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+kt [shape=plain, group=m, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" STYLE="rounded" BGCOLOR="#7ACFF5" COLOR="#3C7FB1"><TR><TD CELLPADDING="6">&nbsp;&nbsp;DA_KET_THUC&nbsp;&nbsp;</TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;entry / daKetThuc() = true&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;xemKetQua / tinhDiemTrungBinh(),&nbsp;</TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT" CELLPADDING="3">&nbsp;    timDiemCaoNhat(), timDiemThapNhat()&nbsp;</TD></TR><TR><TD CELLPADDING="1"></TD></TR></TABLE>>];
+i0 -> cb [taillabel="taoCaThi() [kiemTraThoiGian()]", labelangle=-82.2, labeldistance=10.35];
+cb -> dr [taillabel="[hiện tại >= thoiGianBatDau]", labelangle=-78.3, labeldistance=9.83];
+dr -> kt [taillabel="[hiện tại >= thoiGianKetThuc]", labelangle=-78.6, labeldistance=10.13];
+}

@@ -1,0 +1,15 @@
+digraph ERD {
+graph [rankdir=LR, bgcolor="white"];
+node [shape=plain, fontname="Arial"];
+KhachHang [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>KhachHang</B></TD></TR><TR><TD ALIGN="LEFT">PK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">hoTen</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soDienThoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">email</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">diaChi</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+Ban [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>Ban</B></TD></TR><TR><TD ALIGN="LEFT">PK maBan</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenBan</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">soCho</TD><TD>INT</TD></TR></TABLE>>];
+DatBan [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>DatBan</B></TD></TR><TR><TD ALIGN="LEFT">PK maDatBan</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">thoiDiem</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">trangThai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">FK maKhachHang</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maBan</TD><TD>VARCHAR(30)</TD></TR></TABLE>>];
+MonAn [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>MonAn</B></TD></TR><TR><TD ALIGN="LEFT">PK maMonAn</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">tenMonAn</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">theLoai</TD><TD>VARCHAR(100)</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR><TR><TD ALIGN="LEFT">moTa</TD><TD>VARCHAR(255)</TD></TR></TABLE>>];
+PhieuGoiMon [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>PhieuGoiMon</B></TD></TR><TR><TD ALIGN="LEFT">PK maPhieuGoiMon</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">ngayGoi</TD><TD>TIMESTAMP</TD></TR><TR><TD ALIGN="LEFT">FK maDatBan</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">trangThai</TD><TD>VARCHAR(100)</TD></TR></TABLE>>];
+ChiTietGoiMon [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" BGCOLOR="#F7C58C"><TR><TD COLSPAN="2"><B>ChiTietGoiMon</B></TD></TR><TR><TD ALIGN="LEFT">PK maChiTiet</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maPhieuGoiMon</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">FK maMonAn</TD><TD>VARCHAR(30)</TD></TR><TR><TD ALIGN="LEFT">soLuong</TD><TD>INT</TD></TR><TR><TD ALIGN="LEFT">donGia</TD><TD>DECIMAL(18,2)</TD></TR></TABLE>>];
+KhachHang -> DatBan [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+Ban -> DatBan [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+DatBan -> PhieuGoiMon [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+PhieuGoiMon -> ChiTietGoiMon [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowtee, taillabel="1", headlabel="1..*"];
+MonAn -> ChiTietGoiMon [style=dashed, dir=both, arrowtail=teetee, arrowhead=crowodot, taillabel="1", headlabel="0..*"];
+}

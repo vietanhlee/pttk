@@ -1,0 +1,46 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Đặt bàn trực tuyến
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormDatBanTrucTuyen" as view
+control "ctrl:DatBanTrucTuyenController" as controller
+entity "ban:Ban" as Ban
+entity "datBan:DatBan" as DatBan
+actor -> view : 1. chonNgayGio(thoiDiem)
+activate view
+view -> controller : 2. timBanTrong(thoiDiem)
+activate controller
+controller -> Ban : 3. timTrong(thoiDiem)
+activate Ban
+Ban --> controller : dsBan
+deactivate Ban
+controller --> view : dsBan
+deactivate controller
+deactivate view
+actor -> view : 4. chonBan(maBan)
+activate view
+deactivate view
+actor -> view : 5. nhapThongTinVaXacNhan()
+activate view
+view -> controller : 6. dat(yeuCau)
+activate controller
+controller -> DatBan : 7. kiemTraHopLe()
+activate DatBan
+DatBan --> controller : hopLe
+deactivate DatBan
+alt hợp lệ
+controller -> DatBan : 8. luu()
+activate DatBan
+DatBan --> controller : daLuu
+deactivate DatBan
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

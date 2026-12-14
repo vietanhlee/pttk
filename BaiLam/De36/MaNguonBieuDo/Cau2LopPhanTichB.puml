@@ -1,0 +1,55 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Thống kê khách hàng mua hàng theo doanh thu
+top to bottom direction
+together {
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + thongKe()
+  + layPhatSinh()
+}
+}
+together {
+class DonHang {
+  - maDonHang
+  - ngayDat
+  - trangThai
+  - tongTien
+  - khachHang
+  - dsChiTietDonHang
+  --
+  + layChiTiet()
+}
+}
+together {
+class ChiTietDonHang {
+  - maChiTiet
+  - donHang
+  - matHang
+  - soLuong
+  - donGia
+  --
+  + tinhThanhTien()
+}
+class MatHang {
+  - maMatHang
+  - tenMatHang
+  - moTa
+  - donGia
+  - soLuongTon
+  --
+  + layChiTiet()
+}
+}
+ChiTietDonHang -[hidden]right- MatHang
+KhachHang -[hidden]down- DonHang
+DonHang -[hidden]down- ChiTietDonHang
+KhachHang "1" -down- "0..*" DonHang
+DonHang "1" *-down- "1..*" ChiTietDonHang
+MatHang "1" -left- "0..*" ChiTietDonHang
+@enduml

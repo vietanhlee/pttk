@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Khách hàng" as actor
+rectangle "Hệ thống" {
+usecase "Mua vé trực tuyến" as main
+usecase "Chọn phim và suất chiếu" as u0
+main ..> u0 : <<include>>
+usecase "Chọn ghế" as u1
+main ..> u1 : <<include>>
+usecase "Thanh toán và lập vé" as u2
+main ..> u2 : <<include>>
+usecase "In vé và hóa đơn" as u3
+main ..> u3 : <<include>>
+usecase "Áp dụng thẻ thành viên" as e0
+e0 ..> u1 : <<extend>>\n[khách cung cấp mã thẻ]
+}
+actor -- main
+@enduml

@@ -1,0 +1,90 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Mua vé trực tuyến
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Khách hàng" as actor
+boundary "form:FormMuaVeTrucTuyen" as view
+control "ctrl:MuaVeTrucTuyenController" as controller
+entity "phim:Phim" as Phim
+entity "suatChieu:SuatChieu" as SuatChieu
+entity "theThanhVien:TheThanhVien" as TheThanhVien
+entity "ve:Ve" as Ve
+entity "hoaDonVe:HoaDonVe" as HoaDonVe
+actor -> view : 1. moMuaVe()
+activate view
+view -> controller : 2. layPhim()
+activate controller
+controller -> Phim : 3. layDangChieu()
+activate Phim
+Phim --> controller : dsPhim
+deactivate Phim
+controller --> view : dsPhim
+deactivate controller
+deactivate view
+actor -> view : 4. chonPhim(maPhim)
+activate view
+view -> controller : 5. laySuatChieu(maPhim)
+activate controller
+controller -> SuatChieu : 6. layTheoPhim(maPhim)
+activate SuatChieu
+SuatChieu --> controller : dsSuat
+deactivate SuatChieu
+controller --> view : dsSuat
+deactivate controller
+deactivate view
+actor -> view : 7. chonSuat(maSuat)
+activate view
+view -> controller : 8. layGheTrong(suat)
+activate controller
+controller -> SuatChieu : 9. layGheTrong()
+activate SuatChieu
+SuatChieu --> controller : dsGhe
+deactivate SuatChieu
+controller --> view : dsGhe
+deactivate controller
+deactivate view
+actor -> view : 10. chonGhe(maGhe)
+activate view
+opt có mã thẻ
+view -> controller : 11. kiemTraThe(the)
+activate controller
+controller -> TheThanhVien : 12. kiemTraHieuLuc()
+activate TheThanhVien
+TheThanhVien --> controller : hopLe
+deactivate TheThanhVien
+controller --> view : hopLe
+deactivate controller
+end
+deactivate view
+actor -> view : 13. xacNhanThanhToan()
+activate view
+view -> controller : 14. muaVe(ve, hoaDon)
+activate controller
+controller -> Ve : 15. kiemTraGheConTrong()
+activate Ve
+Ve --> controller : conTrong
+deactivate Ve
+alt thanh toán hợp lệ và ghế còn trống
+controller -> HoaDonVe : 16. luu()
+activate HoaDonVe
+HoaDonVe --> controller : daLuu
+deactivate HoaDonVe
+controller -> Ve : 17. luu()
+activate Ve
+Ve --> controller : daLuuVe
+deactivate Ve
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã lưu
+view -> controller : 18. inVeVaHoaDon(ve, hoaDon)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

@@ -1,0 +1,54 @@
+@startuml
+!include style.iuml
+
+actor "Quản trị viên" as QTV
+boundary "FormCapTaiKhoan" as F
+control "CapTaiKhoanController" as C
+entity "TaiKhoan" as TK
+entity "SinhVien" as SV
+entity "Lop" as L
+entity "NhatKyCapTaiKhoan" as NK
+
+activate QTV
+QTV -> F ++ : 1: chọn chức năng "Cấp tài khoản thi"
+F -> C ++ : 2: kiểm tra quyền truy cập
+C -> TK ++ : 3: kiểm tra vai trò quản trị viên (kiemTraVaiTro)
+TK -->> C -- : 4: return
+C -->> F -- : 5: return
+F -->> QTV : 6: hiển thị màn hình cấp tài khoản
+
+QTV -> F : 7: chọn tệp danh sách và nhấn "Tải lên"
+F -> C ++ : 8: gửi tệp danh sách sinh viên
+C -> C : 9: kiểm tra định dạng và cấu trúc tệp
+loop với mỗi bản ghi trong tệp
+  C -> SV ++ : 10: kiểm tra bản ghi hợp lệ (kiemTraHopLe)
+  SV -->> C -- : 11: return
+  C -> L ++ : 12: kiểm tra mã lớp tồn tại
+  L -->> C -- : 13: return
+  C -> TK ++ : 14: kiểm tra tài khoản đã tồn tại
+  TK -->> C -- : 15: return
+end
+C -->> F -- : 16: trả về kết quả kiểm tra
+F -->> QTV : 17: hiển thị bảng xem trước
+
+alt Quản trị viên xác nhận
+  QTV -> F : 18a: nhấn "Xác nhận cấp tài khoản"
+  F -> C ++ : 19a: yêu cầu cấp tài khoản
+  loop với mỗi bản ghi hợp lệ
+    C -> SV ++ : 20a: tạo sinh viên mới
+    SV -->> C -- : 21a: return
+    C -> TK ++ : 22a: tạo tài khoản, khởi tạo mật khẩu mặc định (khoiTaoMatKhauMacDinh)
+    TK -->> C -- : 23a: return
+    C -> L ++ : 24a: thêm sinh viên vào lớp (themSinhVien)
+    L -->> C -- : 25a: return
+  end
+  C -> NK ++ : 26a: ghi nhật ký, tổng hợp kết quả (tongHopKetQua)
+  NK -->> C -- : 27a: return
+  C -->> F -- : 28a: trả về báo cáo kết quả
+  F -->> QTV : 29a: hiển thị báo cáo kết quả cấp tài khoản
+else Quản trị viên hủy
+  QTV -> F : 18b: nhấn "Hủy"
+  F -->> QTV : 19b: quay về màn hình cấp tài khoản
+end
+deactivate F
+@enduml

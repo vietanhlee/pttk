@@ -1,0 +1,40 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Lập lịch chiếu
+top to bottom direction
+together {
+class Phim {
+  - maPhim
+  - tenPhim
+  - theLoai
+  - thoiLuong
+  - moTa
+  --
+  + layDangChieu()
+  + them()
+}
+class PhongChieu {
+  - maPhong
+  - tenPhong
+  - soCho
+  --
+  + timPhongRanh()
+}
+}
+together {
+class SuatChieu {
+  - maSuatChieu
+  - batDau
+  - ketThuc
+  - phim
+  - phongChieu
+  --
+  + kiemTraKhongTrung()
+  + luu()
+}
+}
+Phim -[hidden]right- PhongChieu
+Phim -[hidden]down- SuatChieu
+Phim "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "0..*" SuatChieu
+@enduml

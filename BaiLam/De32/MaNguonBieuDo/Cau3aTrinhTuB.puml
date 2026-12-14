@@ -1,0 +1,106 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Nhập mặt hàng từ nhà cung cấp
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormNhapTuNhaCungCap" as view
+control "ctrl:NhapTuNhaCungCapController" as controller
+entity "nhaCungCap:NhaCungCap" as NhaCungCap
+entity "matHang:MatHang" as MatHang
+entity "chiTietPhieuNhap:ChiTietPhieuNhap" as ChiTietPhieuNhap
+entity "phieuNhap:PhieuNhap" as PhieuNhap
+actor -> view : 1. timNhaCungCap(tuKhoa)
+activate view
+view -> controller : 2. timNhaCungCap(tuKhoa)
+activate controller
+controller -> NhaCungCap : 3. timTheoTen(tuKhoa)
+activate NhaCungCap
+NhaCungCap --> controller : dsNCC
+deactivate NhaCungCap
+controller --> view : dsNCC
+deactivate controller
+opt chưa có nhà cung cấp
+view -> controller : 4. themNhaCungCap(ncc)
+activate controller
+alt thông tin thêm mới hợp lệ
+controller -> NhaCungCap : 5. them()
+activate NhaCungCap
+NhaCungCap --> controller : daThem
+deactivate NhaCungCap
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : daThem
+deactivate controller
+end
+deactivate view
+loop còn mặt hàng nhập
+actor -> view : 6. nhapDong(ma, soLuong, donGia)
+activate view
+view -> controller : 7. timMatHang(tuKhoa)
+activate controller
+controller -> MatHang : 8. timTheoTen(tuKhoa)
+activate MatHang
+MatHang --> controller : danhSach
+deactivate MatHang
+controller --> view : danhSach
+deactivate controller
+opt chưa có mặt hàng
+view -> controller : 9. themMatHang(matHang)
+activate controller
+alt thông tin thêm mới hợp lệ
+controller -> MatHang : 10. them()
+activate MatHang
+MatHang --> controller : daThem
+deactivate MatHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : daThem
+deactivate controller
+end
+view -> controller : 11. themDong(phieu, dong)
+activate controller
+controller -> ChiTietPhieuNhap : 12. kiemTraHopLe()
+activate ChiTietPhieuNhap
+ChiTietPhieuNhap --> controller : hopLe
+deactivate ChiTietPhieuNhap
+alt dòng hợp lệ
+controller -> PhieuNhap : 13. themDong(dong)
+activate PhieuNhap
+deactivate PhieuNhap
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : hopLe
+deactivate controller
+deactivate view
+end
+actor -> view : 14. xacNhan()
+activate view
+view -> controller : 15. xacNhanNhap(phieu)
+activate controller
+controller -> PhieuNhap : 16. tinhTongTien()
+activate PhieuNhap
+PhieuNhap --> controller : tongTien
+deactivate PhieuNhap
+alt phiếu có dòng và dữ liệu hợp lệ
+controller -> PhieuNhap : 17. luu()
+activate PhieuNhap
+PhieuNhap --> controller : daLuu
+deactivate PhieuNhap
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã lưu
+view -> controller : 18. inPhieu(phieu)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

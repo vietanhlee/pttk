@@ -1,0 +1,105 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Cho bạn đọc mượn tài liệu
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormChoMuonTaiLieu <<view>> {
+  - controller : ChoMuonTaiLieuController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + quetThe(ma : String) : void
+  + quetTaiLieu(ma : String) : void
+  + xacNhan() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class ChoMuonTaiLieuController <<controller>> {
+  --
+  + timThe(ma : String) : TheBanDoc
+  + chonTaiLieu(dong : ChiTietMuon, phieu :\nPhieuMuon) : boolean
+  + choMuon(phieu : PhieuMuon) : boolean
+  + inPhieu(phieu : PhieuMuon) : void
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class BanDoc <<entity>> {
+  - maBanDoc : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  --
+  + kiemTraHopLe() : boolean
+}
+class TheBanDoc <<entity>> {
+  - maThe : String
+  - ngayCap : LocalDate
+  - ngayHetHan : LocalDate
+  - trangThai : String
+  - banDoc : BanDoc
+  --
+  + timTheoMa(ma : String) : TheBanDoc
+}
+class NhanVien <<entity>> {
+  - maNhanVien : String
+  - hoTen : String
+  - vaiTro : String
+  --
+  + kiemTraQuyen(chucNang : String) : boolean
+}
+}
+together {
+class TaiLieu <<entity>> {
+  - maTaiLieu : String
+  - tenTaiLieu : String
+  - tacGia : String
+  - nhaXuatBan : String
+  - namXuatBan : int
+  - soLuongCon : int
+  --
+  + layChiTiet(ma : String) : TaiLieu
+}
+class ChiTietMuon <<entity>> {
+  - maChiTietMuon : String
+  - phieuMuon : PhieuMuon
+  - taiLieu : TaiLieu
+  - soLuong : int
+  - soLuongDaTra : int
+  --
+  + kiemTraCoTheMuon() : boolean
+}
+class PhieuMuon <<entity>> {
+  - maPhieuMuon : String
+  - ngayMuon : LocalDate
+  - hanTra : LocalDate
+  - theBanDoc : TheBanDoc
+  - nhanVien : NhanVien
+  - dsChiTietMuon : List<ChiTietMuon>
+  --
+  + themDong(dong : ChiTietMuon) : void
+  + luu() : boolean
+}
+}
+BanDoc -[hidden]right- TheBanDoc
+TheBanDoc -[hidden]right- NhanVien
+TaiLieu -[hidden]right- ChiTietMuon
+ChiTietMuon -[hidden]right- PhieuMuon
+BanDoc -[hidden]down- TaiLieu
+}
+BanDoc "1" -right- "1" TheBanDoc
+TheBanDoc "1" -down- "0..*" PhieuMuon
+NhanVien "1" -down- "0..*" PhieuMuon
+PhieuMuon "1" *-left- "1..*" ChiTietMuon
+TaiLieu "1" -right- "0..*" ChiTietMuon
+FormChoMuonTaiLieu ..down.> ChoMuonTaiLieuController
+ChoMuonTaiLieuController ..down.> ChiTietMuon
+ChoMuonTaiLieuController ..down.> PhieuMuon
+ChoMuonTaiLieuController ..down.> TheBanDoc
+FormChoMuonTaiLieu -[hidden]down- ChoMuonTaiLieuController
+ChoMuonTaiLieuController -[hidden]down- BanDoc
+ChoMuonTaiLieuController -[hidden]down- TheBanDoc
+ChoMuonTaiLieuController -[hidden]down- NhanVien
+@enduml

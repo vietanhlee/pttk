@@ -1,0 +1,48 @@
+@startuml
+!include style.iuml
+
+actor "Giảng viên" as GVA
+boundary "FormNhapDeThi" as F
+control "DeThiController" as C
+entity "GiangVien" as GV
+entity "DeThi" as DT
+entity "CauHoi" as CH
+entity "DapAn" as DA
+
+activate GVA
+GVA -> F ++ : 1: chọn "Quản lý bài thi" và nhấn "Thêm đề thi"
+F -->> GVA : 2: hiển thị form nhập đề thi
+GVA -> F : 3: nhập tên đề thi
+loop với mỗi câu hỏi
+  GVA -> F : 4: nhập nội dung câu hỏi, các đáp án và đánh dấu đáp án đúng
+  F -->> GVA : 5: cập nhật danh sách câu hỏi trên form
+end
+GVA -> F : 6: nhấn "Lưu đề thi"
+F -> C ++ : 7: yêu cầu lưu đề thi
+C -> DT ++ : 8: tạo đề thi
+DT -->> C -- : 9: return
+loop với mỗi câu hỏi
+  C -> DT ++ : 10: thêm câu hỏi (themCauHoi)
+  DT -->> C -- : 11: return
+  C -> CH ++ : 12: thêm đáp án (themDapAn)
+  CH -->> C -- : 13: return
+  C -> DA ++ : 14: đánh dấu đáp án đúng (danhDauDung)
+  DA -->> C -- : 15: return
+end
+C -> DT ++ : 16: kiểm tra đề thi hợp lệ (kiemTraHopLe)
+DT -> CH ++ : 17: kiểm tra có đáp án đúng (coDapAnDung)
+CH -->> DT -- : 18: return
+DT -->> C -- : 19: return
+
+alt Dữ liệu hợp lệ
+  C -> GV ++ : 20a: lưu đề vào danh sách đề thi (themDeThi)
+  GV -->> C -- : 21a: return
+  C -->> F : 22a: trả về kết quả lưu thành công
+  F -->> GVA : 23a: thông báo tạo đề thi thành công
+else Thiếu tên đề, chưa có câu hỏi hoặc chưa có đáp án đúng
+  C -->> F : 20b: trả về lỗi dữ liệu
+  F -->> GVA : 21b: yêu cầu bổ sung thông tin còn thiếu
+end
+deactivate C
+deactivate F
+@enduml

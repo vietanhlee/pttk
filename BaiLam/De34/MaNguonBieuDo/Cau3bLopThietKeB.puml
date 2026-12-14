@@ -1,0 +1,97 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế B - Duyệt đơn và xuất/giao hàng
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormDuyetDonGiaoHang <<view>> {
+  - controller : DuyetDonGiaoHangController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + moDuyetDon() : void
+  + chonDon(ma : String) : void
+  + xacNhanXuat() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class DuyetDonGiaoHangController <<controller>> {
+  --
+  + layDonChuaXuat() : List<DonHang>
+  + layNguoiGiao() : List<NhanVienGiaoHang>
+  + duyetDon(don : DonHang, nguoiGiao :\nNhanVienGiaoHang) : boolean
+  + inHoaDon(don : DonHang) : void
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class KhachHang <<entity>> {
+  - maKhachHang : String
+  - hoTen : String
+  - soDienThoai : String
+  - email : String
+  - diaChi : String
+  --
+  + kiemTraHopLe() : boolean
+}
+class NhanVienGiaoHang <<entity>> {
+  - maNhanVienGiaoHang : String
+  - hoTen : String
+  - soDienThoai : String
+  --
+  + layDanhSach() : List<NhanVienGiaoHang>
+}
+}
+together {
+class DonHang <<entity>> {
+  - maDonHang : String
+  - ngayDat : LocalDateTime
+  - trangThai : String
+  - tongTien : BigDecimal
+  - khachHang : KhachHang
+  - nhanVienGiaoHang : NhanVienGiaoHang
+  - dsChiTietDonHang : List<ChiTietDonHang>
+  --
+  + layChuaXuat() : List<DonHang>
+  + phanCong(nhanVien : NhanVienGiaoHang) :\nvoid
+  + capNhatTrangThai(trangThai : String) :\nvoid
+  + luu() : boolean
+}
+}
+together {
+class ChiTietDonHang <<entity>> {
+  - maChiTiet : String
+  - donHang : DonHang
+  - matHang : MatHang
+  - soLuong : int
+  - donGia : BigDecimal
+  --
+  + tinhThanhTien() : BigDecimal
+}
+class MatHang <<entity>> {
+  - maMatHang : String
+  - tenMatHang : String
+  - moTa : String
+  - donGia : BigDecimal
+  - soLuongTon : int
+  --
+  + layChiTiet(ma : String) : MatHang
+}
+}
+KhachHang -[hidden]right- NhanVienGiaoHang
+ChiTietDonHang -[hidden]right- MatHang
+KhachHang -[hidden]down- DonHang
+DonHang -[hidden]down- ChiTietDonHang
+}
+KhachHang "1" -down- "0..*" DonHang
+DonHang "1" *-down- "1..*" ChiTietDonHang
+MatHang "1" -left- "0..*" ChiTietDonHang
+NhanVienGiaoHang "0..1" -down- "0..*" DonHang
+FormDuyetDonGiaoHang ..down.> DuyetDonGiaoHangController
+DuyetDonGiaoHangController ..down.> DonHang
+DuyetDonGiaoHangController ..down.> NhanVienGiaoHang
+FormDuyetDonGiaoHang -[hidden]down- DuyetDonGiaoHangController
+DuyetDonGiaoHangController -[hidden]down- KhachHang
+DuyetDonGiaoHangController -[hidden]down- NhanVienGiaoHang
+@enduml

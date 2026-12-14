@@ -1,0 +1,25 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 5a. Gói các lớp - LibMan
+skinparam packageStyle folder
+package "view" as Pview {
+class FormDangKyTheBanDoc
+class FormNhanTraTaiLieu
+}
+package "controller" as Pcontroller {
+class DangKyTheBanDocController
+class NhanTraTaiLieuController
+}
+package "entity" as Pentity {
+class BanDoc
+class TheBanDoc
+class NhanVien
+class TaiLieu
+class PhieuMuon
+class ChiTietMuon
+class PhieuTra
+class ChiTietTra
+}
+Pview ..down.> Pcontroller
+Pcontroller ..down.> Pentity
+@enduml

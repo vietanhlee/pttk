@@ -1,0 +1,56 @@
+@startuml
+!include style.iuml
+
+actor "Giảng viên" as GV
+boundary "frmNhapDeThi : FormNhapDeThi" as F
+control "ctlDeThi : DeThiController" as C
+entity "gv : GiangVien" as G
+entity "de : DeThi" as DT
+entity "ch : CauHoi" as CH
+entity "da : DapAn" as DA
+
+activate GV
+GV -> F ++ : 1: chọn "Thêm đề thi"
+F -> F : 2: hienThiFormNhapDeThi()
+GV -> F : 3: nhập tên đề thi
+loop với mỗi câu hỏi
+  GV -> F : 4: nhập câu hỏi, đáp án và đánh dấu đáp án đúng
+  F -> F : 5: xuLyThemCauHoi()
+  F -> C ++ : 6: taoCauHoi(noiDungCauHoi, dsNoiDungDapAn, dsViTriDung)
+  loop với mỗi đáp án
+    C -> CH ++ : 7: themDapAn(da)
+    CH -->> C -- : 8: return
+  end
+  loop với mỗi vị trí đáp án đúng
+    C -> DA ++ : 9: danhDauDung()
+    DA -->> C -- : 10: return
+  end
+  C -->> F -- : 11: return ch
+  F -> F : 12: hienThiDanhSachCauHoi(dsCauHoi)
+end
+
+GV -> F : 13: nhấn "Lưu đề thi"
+F -> F : 14: xuLyLuuDeThi()
+F -> C ++ : 15: luuDeThi(gv, tenDeThi, dsCauHoi)
+loop với mỗi ch trong dsCauHoi
+  C -> DT ++ : 16: themCauHoi(ch)
+  DT -->> C -- : 17: return
+end
+C -> DT ++ : 18: kiemTraHopLe()
+DT -> CH ++ : 19: coDapAnDung()
+CH -->> DT -- : 20: return kq
+DT -->> C -- : 21: return kq
+
+alt kq = true
+  C -> G ++ : 22a: themDeThi(de)
+  G -->> C -- : 23a: return
+  C -> C : 24a: lưu đề, câu hỏi, đáp án vào CSDL
+  C -->> F : 25a: return de
+  F -> F : 26a: hienThiThongBao("Tạo đề thi thành công")
+else kq = false
+  C -->> F : 22b: return null
+  F -> F : 23b: hienThiThongBao("Vui lòng bổ sung thông tin còn thiếu")
+end
+deactivate C
+deactivate F
+@enduml

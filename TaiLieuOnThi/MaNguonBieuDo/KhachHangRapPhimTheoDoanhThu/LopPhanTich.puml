@@ -1,0 +1,85 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích - Thống kê khách hàng rạp phim theo doanh thu
+top to bottom direction
+together {
+class Phim {
+  - maPhim
+  - tenPhim
+  - theLoai
+  - thoiLuong
+  - moTa
+  --
+  + kiemTraHopLe()
+}
+class PhongChieu {
+  - maPhong
+  - tenPhong
+  - soCho
+  --
+  + timPhongRanh()
+}
+class KhachHang {
+  - maKhachHang
+  - hoTen
+  - soDienThoai
+  - email
+  - diaChi
+  --
+  + thongKe()
+  + layPhatSinh()
+}
+}
+together {
+class SuatChieu {
+  - maSuatChieu
+  - batDau
+  - ketThuc
+  - phim
+  - phongChieu
+  --
+  + layTheoPhim()
+}
+class Ghe {
+  - maGhe
+  - hang
+  - soGhe
+  - phongChieu
+  --
+  + layTheoPhong()
+}
+class HoaDonVe {
+  - maHoaDonVe
+  - ngayLap
+  - tongTien
+  - khachHang
+  - dsVe
+  --
+  + tinhTongTien()
+}
+}
+together {
+class Ve {
+  - maVe
+  - suatChieu
+  - ghe
+  - hoaDonVe
+  - giaVe
+  --
+  + kiemTraGheConTrong()
+}
+}
+Phim -[hidden]right- PhongChieu
+PhongChieu -[hidden]right- KhachHang
+SuatChieu -[hidden]right- Ghe
+Ghe -[hidden]right- HoaDonVe
+Phim -[hidden]down- SuatChieu
+SuatChieu -[hidden]down- Ve
+Phim "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "0..*" SuatChieu
+PhongChieu "1" -down- "1..*" Ghe
+SuatChieu "1" -down- "0..*" Ve
+Ghe "1" -down- "0..*" Ve
+HoaDonVe "1" *-down- "1..*" Ve
+KhachHang "0..1" -down- "0..*" HoaDonVe
+@enduml

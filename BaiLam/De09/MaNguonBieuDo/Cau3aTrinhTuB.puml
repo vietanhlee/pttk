@@ -1,0 +1,61 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự B - Duyệt đơn và xuất/giao hàng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormDuyetDonGiaoHang" as view
+control "ctrl:DuyetDonGiaoHangController" as controller
+entity "donHang:DonHang" as DonHang
+entity "nhanVienGiaoHang:NhanVienGiaoHang" as NhanVienGiaoHang
+actor -> view : 1. moDuyetDon()
+activate view
+view -> controller : 2. layDonChuaXuat()
+activate controller
+controller -> DonHang : 3. layChuaXuat()
+activate DonHang
+DonHang --> controller : dsDon
+deactivate DonHang
+controller --> view : dsDon
+deactivate controller
+deactivate view
+actor -> view : 4. chonDon(ma)
+activate view
+view -> controller : 5. layNguoiGiao()
+activate controller
+controller -> NhanVienGiaoHang : 6. layDanhSach()
+activate NhanVienGiaoHang
+NhanVienGiaoHang --> controller : dsNguoiGiao
+deactivate NhanVienGiaoHang
+controller --> view : dsNguoiGiao
+deactivate controller
+deactivate view
+actor -> view : 7. xacNhanXuat()
+activate view
+view -> controller : 8. duyetDon(don, nguoiGiao)
+activate controller
+alt đơn chưa xuất, người giao hợp lệ
+controller -> DonHang : 9. phanCong(nhanVien)
+activate DonHang
+deactivate DonHang
+controller -> DonHang : 10. capNhatTrangThai(trangThai)
+activate DonHang
+deactivate DonHang
+controller -> DonHang : 11. luu()
+activate DonHang
+DonHang --> controller : daLuu
+deactivate DonHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+opt đã lưu
+view -> controller : 12. inHoaDon(don)
+activate controller
+deactivate controller
+end
+deactivate view
+@enduml

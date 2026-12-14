@@ -1,0 +1,31 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+actor "Nhân viên" as actor
+boundary "FormKhachHangShopTheoDoanhThu" as view
+control "KhachHangShopTheoDoanhThuController" as controller
+entity KhachHang
+entity DonHang
+actor -> view : 1. chonKhoangNgay(tuNgay, denNgay)
+view -> controller : 2. xemThongKe(tuNgay, denNgay)
+controller -> KhachHang : 3. thongKe(tuNgay, denNgay)
+note right: opt [từ ngày <= đến ngày]
+KhachHang --> controller : baoCao
+controller --> view : baoCao
+actor -> view : 4. chonDoiTuong(maDoiTuong)
+view -> controller : 5. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+controller -> KhachHang : 6. layPhatSinh(maDoiTuong, tuNgay, denNgay)
+KhachHang --> controller : dsPhatSinh
+controller --> view : dsPhatSinh
+actor -> view : 7. chonPhatSinh(ma)
+view -> controller : 8. xemChiTiet(ma)
+controller -> DonHang : 9. layChiTiet(ma)
+DonHang --> controller : chiTiet
+controller --> view : chiTiet
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3b. Lớp thiết kế A - Thêm thông tin món ăn
+top to bottom direction
+package "Tầng giao diện (View)" as TangView {
+class FormThemDanhMuc <<view>> {
+  - controller : ThemDanhMucController
+  - thongBao : String
+  - ketQua : Object
+  --
+  + nhapThongTin() : void
+  + hienThiThongBao(noiDung : String) : void
+  + hienThiKetQua(duLieu : Object) : void
+}
+}
+package "Tầng điều khiển (Controller)" as TangController {
+class ThemDanhMucController <<controller>> {
+  --
+  + them(doiTuong : MonAn) : boolean
+}
+}
+package "Tầng thực thể (Entity)" as TangEntity {
+together {
+class MonAn <<entity>> {
+  - maMonAn : String
+  - tenMonAn : String
+  - theLoai : String
+  - donGia : BigDecimal
+  - moTa : String
+  --
+  + kiemTraHopLe() : boolean
+  + them() : boolean
+}
+}
+}
+FormThemDanhMuc ..down.> ThemDanhMucController
+ThemDanhMucController ..down.> MonAn
+FormThemDanhMuc -[hidden]down- ThemDanhMucController
+ThemDanhMucController -[hidden]down- MonAn
+@enduml

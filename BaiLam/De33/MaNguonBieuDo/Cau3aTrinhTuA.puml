@@ -1,0 +1,31 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Thêm thông tin mặt hàng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormThemDanhMuc" as view
+control "ctrl:ThemDanhMucController" as controller
+entity "matHang:MatHang" as MatHang
+actor -> view : 1. nhapThongTin()
+activate view
+view -> controller : 2. them(doiTuong)
+activate controller
+controller -> MatHang : 3. kiemTraHopLe()
+activate MatHang
+MatHang --> controller : hopLe
+deactivate MatHang
+alt hopLe
+controller -> MatHang : 4. them()
+activate MatHang
+MatHang --> controller : daLuu
+deactivate MatHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

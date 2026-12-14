@@ -1,0 +1,66 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích B - Nhập nguyên liệu từ nhà cung cấp
+top to bottom direction
+together {
+class NhaCungCap {
+  - maNhaCungCap
+  - tenNhaCungCap
+  - soDienThoai
+  - diaChi
+  --
+  + timTheoTen()
+  + them()
+}
+class NhanVien {
+  - maNhanVien
+  - hoTen
+  - vaiTro
+  --
+  + kiemTraQuyen()
+}
+}
+together {
+class PhieuNhap {
+  - maPhieuNhap
+  - ngayNhap
+  - nhaCungCap
+  - nhanVien
+  - tongTien
+  - dsChiTietPhieuNhap
+  --
+  + themDong()
+  + tinhTongTien()
+  + luu()
+}
+}
+together {
+class NguyenLieu {
+  - maNguyenLieu
+  - tenNguyenLieu
+  - donViTinh
+  - soLuongTon
+  - donGiaNhap
+  --
+  + timTheoTen()
+  + them()
+}
+class ChiTietPhieuNhap {
+  - maChiTiet
+  - phieuNhap
+  - nguyenLieu
+  - soLuong
+  - donGia
+  --
+  + kiemTraHopLe()
+}
+}
+NhaCungCap -[hidden]right- NhanVien
+NguyenLieu -[hidden]right- ChiTietPhieuNhap
+NhaCungCap -[hidden]down- PhieuNhap
+PhieuNhap -[hidden]down- NguyenLieu
+NhaCungCap "1" -down- "0..*" PhieuNhap
+NhanVien "1" -down- "0..*" PhieuNhap
+PhieuNhap "1" *-down- "1..*" ChiTietPhieuNhap
+NguyenLieu "1" -right- "0..*" ChiTietPhieuNhap
+@enduml

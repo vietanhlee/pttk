@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classBackgroundColor #7ACFF5
+skinparam classBorderColor black
+skinparam classAttributeIconSize 0
+skinparam roundcorner 0
+
+package view {
+class FormThanhToanNhaHang
+}
+package controller {
+class ThanhToanNhaHangController
+}
+package entity {
+class KhachHang
+class Ban
+class DatBan
+class PhieuGoiMon
+class ChiTietGoiMon
+class MonAn
+class HoaDon
+}
+view ..> controller
+controller ..> entity
+@enduml

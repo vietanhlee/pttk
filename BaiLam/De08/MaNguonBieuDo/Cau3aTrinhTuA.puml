@@ -1,0 +1,42 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 3a. Trình tự A - Sửa thông tin mặt hàng
+hide footbox
+skinparam maxMessageSize 190
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+actor "Nhân viên" as actor
+boundary "form:FormSuaDanhMuc" as view
+control "ctrl:SuaDanhMucController" as controller
+entity "matHang:MatHang" as MatHang
+actor -> view : 1. nhapTuKhoa(tuKhoa)
+activate view
+view -> controller : 2. timKiem(tuKhoa)
+activate controller
+controller -> MatHang : 3. timTheoTen(tuKhoa)
+activate MatHang
+MatHang --> controller : danhSach
+deactivate MatHang
+controller --> view : danhSach
+deactivate controller
+deactivate view
+actor -> view : 4. chonVaSua()
+activate view
+view -> controller : 5. sua(doiTuong)
+activate controller
+controller -> MatHang : 6. kiemTraHopLe()
+activate MatHang
+MatHang --> controller : hopLe
+deactivate MatHang
+alt hopLe
+controller -> MatHang : 7. capNhat()
+activate MatHang
+MatHang --> controller : daLuu
+deactivate MatHang
+else không thỏa điều kiện
+view -> view : hienThiThongBao("Thông tin không hợp lệ")
+end
+controller --> view : ketQua
+deactivate controller
+deactivate view
+@enduml

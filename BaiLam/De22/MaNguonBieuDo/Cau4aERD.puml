@@ -1,0 +1,29 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 4a. ERD chung - RestMan
+skinparam linetype ortho
+skinparam classBackgroundColor #F7C58C
+skinparam classFontStyle bold
+hide methods
+entity MonAn {
+  {field} * maMonAn : VARCHAR(30) <<PK>>
+  {field} tenMonAn : VARCHAR(100)
+  {field} theLoai : VARCHAR(100)
+  {field} donGia : DECIMAL(18,2)
+  {field} moTa : VARCHAR(255)
+}
+entity Combo {
+  {field} * maCombo : VARCHAR(30) <<PK>>
+  {field} tenCombo : VARCHAR(100)
+  {field} moTa : VARCHAR(255)
+}
+entity ThanhPhanCombo {
+  {field} * maThanhPhan : VARCHAR(30) <<PK>>
+  {field} maCombo : VARCHAR(30) <<FK>>
+  {field} maMonAn : VARCHAR(30) <<FK>>
+}
+Combo ||..|{ ThanhPhanCombo
+MonAn ||..o{ ThanhPhanCombo
+Combo -[hidden]right- MonAn
+Combo -[hidden]down- ThanhPhanCombo
+@enduml

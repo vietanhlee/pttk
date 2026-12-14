@@ -1,0 +1,23 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 1a. Ca sử dụng - QLST
+left to right direction
+actor "Khách hàng" as actor0
+actor "Nhân viên" as actor1
+rectangle "QLST" {
+usecase "Tra cứu mặt hàng" as A
+usecase "Tìm mặt hàng" as AI0
+usecase "Xem chi tiết mặt hàng" as AI1
+usecase "Duyệt đơn và xuất/giao hàng" as B
+usecase "Xem đơn chưa xuất" as BI0
+usecase "Phân công giao và cập nhật trạng\nthái" as BI1
+usecase "In hóa đơn" as BI2
+}
+actor0 -- A
+A ..> "<<include>>" AI0
+A ..> "<<include>>" AI1
+actor1 -- B
+B ..> "<<include>>" BI0
+B ..> "<<include>>" BI1
+B ..> "<<include>>" BI2
+@enduml

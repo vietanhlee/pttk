@@ -1,0 +1,17 @@
+@startuml
+!include PhongCachVP.iuml
+title Câu 2. Lớp phân tích A - Tra cứu phim
+top to bottom direction
+together {
+class Phim {
+  - maPhim
+  - tenPhim
+  - theLoai
+  - thoiLuong
+  - moTa
+  --
+  + timTheoTen()
+  + layChiTiet()
+}
+}
+@enduml
